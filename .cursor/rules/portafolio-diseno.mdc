@@ -1,0 +1,27 @@
+---
+description: Dirección visual y voz del portafolio (Chromatic Studio).
+alwaysApply: true
+---
+
+# Portafolio — diseño y voz
+
+Antes de crear o cambiar UI, lee `context/design-system.md`, `context/specs.md`, `context/tokens.css` y las referencias obligatorias en `design-reference/`.
+
+Editorial Tech + Contemporary Minimalism. Fondo `canvas`, texto `charcoal`. Bermellón para la acción primaria, bígaro como acento digital; no compiten en el mismo componente.
+
+- Títulos en Manrope, texto en Inter.
+- Respeta los HEX y sus roles. No agregues colores sin justificarlo.
+- Verifica contraste WCAG AA en cada par de texto y fondo.
+- Espacio amplio, grilla clara. Sin gradientes decorativos ni glassmorphism.
+- Voz en español, concreta y corta. Sin tono de marketing.
+- Si falta un dato real, usa `[completar]` o el estado vacío de la spec. No inventes proyectos, métricas ni biografía.
+
+```css
+/* Mal */
+.eyebrow { color: #e34f35; }
+.button { background: var(--color-action-primary); color: #fff; font-size: 14px; }
+
+/* Bien */
+.eyebrow { color: var(--color-text-primary); }
+.button-primary { background: var(--color-action-primary); color: var(--color-text-on-action); font-size: var(--text-button-large); }
+```

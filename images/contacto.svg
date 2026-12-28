@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320">
+  <!-- Chromatic Studio: two halves make one circle. Charcoal, white, blush, coral, ice blue, sand, canvas. -->
+  <clipPath id="frame">
+    <rect x="24" y="28" width="352" height="264" rx="24" />
+  </clipPath>
+  <g clip-path="url(#frame)">
+    <rect x="24" y="28" width="352" height="264" fill="#F5F0E9" />
+
+    <!-- Left column -->
+    <path d="M112 28V116H24A88 88 0 0 1 112 28Z" fill="#EAD4CC" />
+    <rect x="24" y="116" width="88" height="88" fill="#DCE3F8" />
+    <circle cx="68" cy="160" r="18" fill="#20232D" />
+    <rect x="24" y="204" width="88" height="88" fill="#CFC5B9" />
+    <path d="M24 204H112A44 44 0 0 1 24 204Z" fill="#FFFFFF" />
+
+    <!-- Center: the two halves -->
+    <rect x="112" y="28" width="176" height="176" fill="#FFFFFF" />
+    <path d="M200 28A88 88 0 0 0 200 204Z" fill="#F19A83" />
+    <path d="M200 28A88 88 0 0 1 200 204Z" fill="#20232D" />
+    <rect x="112" y="204" width="176" height="88" fill="#DCE3F8" />
+    <path d="M112 292A88 88 0 0 1 288 292Z" fill="#EAD4CC" />
+
+    <!-- Right column -->
+    <rect x="288" y="28" width="88" height="88" fill="#DCE3F8" />
+    <path d="M332 46C335 62 342 69 358 72C342 75 335 82 332 98C329 82 322 75 306 72C322 69 329 62 332 46Z" fill="#20232D" />
+    <path d="M288 116V204H376A88 88 0 0 0 288 116Z" fill="#F19A83" />
+    <rect x="288" y="204" width="88" height="88" fill="#FFFFFF" />
+    <path d="M288 204H376V292A88 88 0 0 1 288 204Z" fill="#CFC5B9" />
+  </g>
+</svg>

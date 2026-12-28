@@ -1,0 +1,130 @@
+/* Tokens del portafolio · Chromatic Studio. Mantener en sincronía con context/tokens.json.
+   Referencias: design-reference/ */
+
+:root {
+  /* 1. Base: paleta de la referencia. No usar directo en componentes. */
+  --color-charcoal: #20232d;
+  --color-periwinkle: #8295f4;
+  --color-vermilion: #e34f35;
+  --color-ice-blue: #dce3f8;
+  --color-coral: #f19a83;
+  --color-blush: #ead4cc;
+  --color-sand: #cfc5b9;
+  --color-concrete: #b9b8b3;
+  --color-canvas: #f5f0e9;
+  --color-white: #ffffff;
+  --color-slate: #596070;
+
+  /* 2. Semánticos. Los componentes usan solo estos. */
+  --color-background: var(--color-canvas);
+  --color-surface: var(--color-white);
+  --color-surface-cool: var(--color-ice-blue);
+  --color-surface-warm: var(--color-blush);
+  --color-surface-inverse: var(--color-charcoal);
+  --color-surface-accent: var(--color-periwinkle);
+  --color-text-primary: var(--color-charcoal);
+  --color-text-secondary: var(--color-slate); /* no sobre blush ni sand */
+  --color-text-inverse: var(--color-ice-blue);
+  --color-text-on-action: var(--color-white); /* solo texto grande */
+  --color-eyebrow-inverse: var(--color-periwinkle);
+  --color-action-primary: var(--color-vermilion);
+  --color-action-secondary: var(--color-periwinkle);
+  --color-highlight: var(--color-coral);
+  --color-mark: var(--color-vermilion);
+  --color-border: var(--color-concrete);
+  --color-border-subtle: var(--color-sand);
+  --color-focus: var(--color-charcoal);
+  --color-focus-inverse: var(--color-periwinkle);
+
+  --font-display: "Manrope", "Avenir Next", "Segoe UI", sans-serif;
+  --font-text: "Inter", "Segoe UI", system-ui, sans-serif;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-display: 800;
+
+  --text-display: 3.25rem;
+  --leading-display: 1.08;
+  --tracking-display: -0.03em;
+
+  --text-h1: 2.5rem;
+  --leading-h1: 1.12;
+  --tracking-h1: -0.025em;
+
+  --text-h2: 1.75rem;
+  --leading-h2: 1.2;
+  --tracking-h2: -0.02em;
+
+  --text-h3: 1.25rem;
+  --leading-h3: 1.35;
+  --tracking-h3: -0.01em;
+
+  --text-body: 1.0625rem;
+  --leading-body: 1.6;
+
+  --text-small: 0.875rem;
+  --leading-small: 1.45;
+
+  --text-micro: 0.75rem;
+  --leading-micro: 1.3;
+  --tracking-micro: 0.08em;
+
+  /* 19px en negrita cuenta como texto grande (WCAG): blanco sobre bermellón pasa 3:1. */
+  --text-button-large: 1.1875rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  --layout-content: 1120px;
+  --layout-reading: 680px;
+  --layout-measure: 62ch;
+  --layout-gutter: 24px;
+  --layout-gutter-desktop: 40px;
+  --layout-grid-gap: 24px;
+  --layout-preview: 40rem;
+
+  --radius-control: 8px;
+  --radius-card: 16px;
+  --radius-frame: 24px;
+  --radius-pill: 999px;
+
+  --shadow-overlay: 0 16px 40px rgba(32, 35, 45, 0.12);
+
+  --motion-hover: 160ms;
+  --motion-enter: 280ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --breakpoint-tablet: 720px;
+  --breakpoint-desktop: 1024px;
+
+  --focus-ring: 0 0 0 2px var(--color-background), 0 0 0 5px var(--color-focus);
+  --focus-ring-inverse: 0 0 0 2px var(--color-surface-inverse), 0 0 0 5px var(--color-focus-inverse);
+}
+
+@media (max-width: 719px) {
+  :root {
+    --text-display: 2.25rem;
+    --leading-display: 1.12;
+    --text-h1: 2rem;
+    --leading-h1: 1.15;
+    --text-h2: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-hover: 0ms;
+    --motion-enter: 0ms;
+  }
+}

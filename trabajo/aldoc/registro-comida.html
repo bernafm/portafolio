@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aldoc Registro Comida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#3B6FB8; --primary-h:#31619D; --deep:#163F79;
+  --text:#334155; --text2:#64748B; --meta:#94A3B8;
+  --line:#F1F5F9; --line2:#E2E8F0; --bg:#F8FAFC; --white:#FFFFFF;
+  --cal:#F97315; --cal-soft:#FFF7ED; --water:#79C2FF; --move:#6A8BEF; --steps:#2BC06E; --ok:#2BC06E;
+  --page:#EEF3FA; --page-text:#334155; --page-muted:#64748B;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --page:#0E1726; --page-text:#E2E8F0; --page-muted:#94A3B8; }
+}
+:root[data-theme="dark"]{ --page:#0E1726; --page-text:#E2E8F0; --page-muted:#94A3B8; }
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:transparent;font-family:"Open Sans",system-ui,sans-serif;color:var(--page-text);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:16px;overflow:hidden}
+
+/* ---------- Escenario ---------- */
+.stage{position:relative;width:402px;height:874px;transform-origin:center center;flex-shrink:0}
+.phone{position:absolute;inset:-12px;border-radius:62px;background:#0B1220;box-shadow:0 30px 60px -20px rgba(22,63,121,.45)}
+.screen{position:absolute;inset:0;border-radius:50px;overflow:hidden;background:var(--bg);color:var(--text)}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#0B1220;z-index:60}
+.statusbar{position:absolute;top:0;left:0;right:0;height:54px;display:flex;justify-content:space-between;align-items:center;
+  padding:6px 34px 0;font-weight:600;font-size:15px;z-index:55;color:var(--text);transition:color .3s}
+.statusbar .icons{display:flex;gap:6px;align-items:center}
+.screen.dark-status .statusbar{color:#fff}
+
+.caption{min-height:52px;text-align:center;max-width:420px}
+.caption .step{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--primary-h)}
+.caption .txt{font-size:16px;font-weight:600;color:var(--page-text);transition:opacity .3s}
+.controls{display:flex;gap:8px;align-items:center}
+.dots{display:flex;gap:6px}
+.dots span{width:8px;height:8px;border-radius:50%;background:var(--page-muted);opacity:.35;transition:all .3s}
+.dots span.on{opacity:1;background:var(--primary);width:22px;border-radius:6px}
+.btn-replay{border:1px solid var(--page-muted);background:transparent;color:var(--page-text);font:600 13px "Open Sans";
+  border-radius:100px;padding:6px 14px;cursor:pointer;margin-left:10px}
+.btn-replay:hover{border-color:var(--primary);color:var(--primary)}
+
+/* ---------- App ---------- */
+svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.app{position:absolute;inset:0;display:flex;flex-direction:column}
+.hdr{position:relative;padding:58px 12px 10px;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;z-index:5}
+.hdr .logo{height:20px;width:auto;display:block}
+.hdr .ib{display:flex;gap:6px}
+.hdr .ib div{width:30px;height:30px;border:1px solid var(--line);border-radius:6px;display:grid;place-items:center;color:var(--primary)}
+.scroll{flex:1;overflow:hidden;padding-bottom:90px}
+
+.hero{background:linear-gradient(180deg,#F0F7FF 0%,#F8FAFC 100%);padding:18px 14px 8px;display:flex;justify-content:space-between;align-items:center}
+.hero h1{font-size:16px;font-weight:700;color:var(--deep)}
+.hero p{font-size:12px;color:var(--text2);margin-top:6px}
+.arcs{width:170px;height:96px;position:relative}
+.arcs svg{width:100%;height:100%;overflow:visible}
+.arcs path{fill:none;stroke-linecap:round}
+.badge{position:absolute;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;transform:translate(-50%,-50%);
+  border:2px solid #fff;transition:left 1.4s cubic-bezier(.4,0,.2,1),top 1.4s cubic-bezier(.4,0,.2,1)}
+.badge svg.i{width:11px;height:11px}
+
+.sec{padding:0 12px}
+.sec-t{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px}
+.sec-t h2{font-size:14px;font-weight:700;color:var(--deep)}
+.sec-t a{font-size:14px;color:var(--primary)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+.card .t{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--primary);font-size:14px}
+.chip{font-size:10px;color:var(--primary);background:#E8F0FE;padding:2px 8px;border-radius:100px;margin-left:auto;font-weight:400}
+.card .s{font-size:10px;color:var(--text2);margin-top:8px}
+.val{display:flex;align-items:baseline;gap:4px;margin-top:2px;color:var(--deep)}
+.val b{font-size:20px;font-weight:700}
+.val small{font-size:11px;color:var(--text2)}
+.card .meta{font-size:10px;color:var(--text2);margin:8px 0 6px}
+.bar{height:7px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;transition:width 1.4s cubic-bezier(.4,0,.2,1)}
+.pct{font-size:10px;text-align:right;margin-top:6px}
+.camb{width:24px;height:24px;border-radius:6px;border:1px solid var(--line);display:grid;place-items:center;color:var(--meta);margin-left:auto;transition:all .2s}
+.camb svg.i{width:13px;height:13px}
+.camb.press{background:var(--cal-soft);color:var(--cal);border-color:#FED7AA;transform:scale(.88)}
+.pm{display:flex;gap:4px;margin-left:auto}
+.pm span{width:22px;height:22px;border-radius:50%;background:var(--line);display:grid;place-items:center;color:var(--meta);font-size:13px}
+
+.card.cal{position:relative;transition:box-shadow .4s,border-color .4s}
+.card.cal.glow{border-color:#FDBA74;box-shadow:0 0 0 4px rgba(249,115,21,.12)}
+.plus{position:absolute;right:12px;top:40px;font-size:12px;font-weight:700;color:var(--cal);background:var(--cal-soft);
+  padding:2px 8px;border-radius:100px;opacity:0;transform:translateY(6px)}
+.plus.show{animation:plus 2.2s ease forwards}
+@keyframes plus{0%{opacity:0;transform:translateY(8px)}15%{opacity:1;transform:translateY(0)}75%{opacity:1;transform:translateY(-4px)}100%{opacity:0;transform:translateY(-14px)}}
+.val b.pop{animation:pop .5s ease}
+@keyframes pop{50%{transform:scale(1.12)}}
+.val b{display:inline-block;transform-origin:left center}
+
+.rem{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700;color:var(--deep);font-size:14px}
+.rem span{display:flex;align-items:center;gap:8px}
+.cb{width:15px;height:15px;border:1.5px solid var(--deep);border-radius:3px;display:grid;place-items:center}
+.cb svg.i{width:11px;height:11px;stroke-width:3}
+
+.nav{position:absolute;bottom:0;left:0;right:0;height:84px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 6px 0;z-index:6}
+.nav div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:8px;font-weight:600;color:var(--primary);padding:6px 10px;border-radius:8px;height:42px}
+.nav div.on{background:#EFF6FF}
+.nav svg.i{width:17px;height:17px;stroke-width:1.6}
+.home-ind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#0F172A;z-index:70;transition:background .3s}
+.screen.dark-status .home-ind{background:#fff}
+
+/* ---------- Hoja inferior ---------- */
+.scrim{position:absolute;inset:0;background:rgba(15,23,42,.38);opacity:0;pointer-events:none;transition:opacity .35s;z-index:20}
+.scrim.on{opacity:1}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:10px 18px 40px;z-index:21;
+  transform:translateY(105%);transition:transform .45s cubic-bezier(.32,.72,0,1)}
+.sheet.on{transform:translateY(0)}
+.handle{width:40px;height:4px;border-radius:3px;background:var(--line2);margin:0 auto 14px}
+.sh-t{display:flex;justify-content:space-between;align-items:center}
+.sh-t h3{font-size:16px;font-weight:700;color:var(--deep)}
+.sh-t .x{width:28px;height:28px;border-radius:50%;background:var(--line);display:grid;place-items:center;color:var(--text2)}
+.sh-sub{font-size:12px;color:var(--text2);margin:4px 0 14px}
+.meals{display:flex;gap:6px;margin-bottom:16px}
+.meals span{flex:1;text-align:center;font-size:12px;padding:7px 0;border-radius:100px;border:1px solid var(--line2);color:var(--text2);transition:all .25s}
+.meals span.on{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600}
+.opt{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:16px;margin-bottom:10px;transition:all .2s}
+.opt .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+.opt .ic svg.i{width:19px;height:19px}
+.opt b{display:block;font-size:14px;color:var(--deep)}
+.opt small{font-size:11px;color:var(--text2)}
+.opt.primary .ic{background:var(--primary);color:#fff}
+.opt.sec2 .ic{background:#EFF6FF;color:var(--primary)}
+.opt.press{background:#F0F7FF;border-color:#BFDBFE;transform:scale(.98)}
+.ai-note{display:flex;gap:6px;align-items:center;font-size:11px;color:var(--primary);background:#F0F7FF;border-radius:10px;padding:8px 10px;margin-top:4px}
+.ai-note svg.i{width:13px;height:13px}
+
+/* ---------- Cámara ---------- */
+.cam{position:absolute;inset:0;background:#0B0F17;z-index:30;opacity:0;pointer-events:none;transition:opacity .35s}
+.cam.on{opacity:1}
+.cam .top{position:absolute;top:58px;left:0;right:0;display:flex;justify-content:space-between;padding:0 18px;color:#fff;font-size:13px;font-weight:600;align-items:center}
+.cam .top .x{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center}
+.view{position:absolute;top:104px;left:0;right:0;height:520px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#6B5A48 0%,#3A2F27 55%,#1E1915 100%)}
+.food{position:absolute;left:50%;top:50%;width:300px;height:300px;transform:translate(-50%,-50%) scale(1.06);transition:transform 1.2s ease}
+.cam.focus .food{transform:translate(-50%,-50%) scale(1)}
+.frame{position:absolute;left:50%;top:50%;width:280px;height:280px;transform:translate(-50%,-50%) scale(1.15);opacity:0;transition:all .5s}
+.cam.focus .frame{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.frame i{position:absolute;width:34px;height:34px;border-color:#fff;border-style:solid;border-width:0}
+.frame i:nth-child(1){top:0;left:0;border-top-width:3px;border-left-width:3px;border-top-left-radius:14px}
+.frame i:nth-child(2){top:0;right:0;border-top-width:3px;border-right-width:3px;border-top-right-radius:14px}
+.frame i:nth-child(3){bottom:0;left:0;border-bottom-width:3px;border-left-width:3px;border-bottom-left-radius:14px}
+.frame i:nth-child(4){bottom:0;right:0;border-bottom-width:3px;border-right-width:3px;border-bottom-right-radius:14px}
+.hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.45);color:#fff;font-size:12px;padding:6px 12px;border-radius:100px;white-space:nowrap;transition:opacity .3s}
+.scan{position:absolute;left:0;right:0;height:120px;top:-120px;background:linear-gradient(180deg,rgba(121,194,255,0) 0%,rgba(121,194,255,.35) 85%,rgba(255,255,255,.9) 100%);opacity:0}
+.cam.scanning .scan{opacity:1;animation:scan 1.3s ease-in-out infinite}
+@keyframes scan{0%{top:-120px}100%{top:520px}}
+.tags{position:absolute;inset:0}
+.tag{position:absolute;background:rgba(255,255,255,.95);color:var(--deep);font-size:11px;font-weight:600;padding:4px 9px;border-radius:100px;
+  opacity:0;transform:scale(.6);transition:all .35s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;display:flex;gap:5px;align-items:center}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.tag.on{opacity:1;transform:scale(1)}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:35}
+.flash.go{animation:flash .45s ease}
+@keyframes flash{0%{opacity:0}20%{opacity:.95}100%{opacity:0}}
+.shutter-row{position:absolute;bottom:60px;left:0;right:0;display:flex;justify-content:space-around;align-items:center}
+.shutter-row .side{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.14);display:grid;place-items:center;color:#fff}
+.shutter{width:72px;height:72px;border-radius:50%;border:4px solid #fff;display:grid;place-items:center;transition:transform .15s}
+.shutter i{width:58px;height:58px;border-radius:50%;background:#fff;display:block;transition:transform .15s}
+.shutter.press{transform:scale(.9)}
+.analyzing{position:absolute;bottom:150px;left:50%;transform:translateX(-50%);color:#fff;font-size:13px;font-weight:600;display:flex;gap:8px;align-items:center;opacity:0;transition:opacity .3s;white-space:nowrap}
+.cam.scanning .analyzing{opacity:1}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- Resultado ---------- */
+.res{z-index:40;padding-bottom:36px}
+.res-head{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.thumb{width:58px;height:58px;border-radius:14px;overflow:hidden;background:#3A2F27;flex-shrink:0}
+.thumb svg{width:100%;height:100%}
+.res-head b{font-size:15px;color:var(--deep);display:block;line-height:1.3}
+.res-head small{font-size:11px;color:var(--text2)}
+.ai-chip{display:inline-flex;gap:4px;align-items:center;font-size:10px;font-weight:600;color:var(--primary);background:#EFF6FF;padding:2px 8px;border-radius:100px;margin-top:4px}
+.ai-chip svg.i{width:11px;height:11px}
+.kcal-box{background:var(--cal-soft);border-radius:16px;padding:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.kcal-box .l{display:flex;align-items:center;gap:8px;color:var(--cal);font-weight:600;font-size:13px}
+.kcal-box .r{color:var(--deep);display:flex;align-items:baseline;gap:4px}
+.kcal-box .r b{font-size:26px;font-weight:700}
+.kcal-box .r small{font-size:12px;color:var(--text2)}
+.macros{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.macros div{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.macros small{font-size:11px;color:var(--text2);display:block}
+.macros b{font-size:15px;color:var(--deep)}
+.macros em{display:block;height:4px;border-radius:3px;margin:6px auto 0;width:0;transition:width 1s ease}
+.cta{width:100%;background:var(--primary);color:#fff;border:0;border-radius:100px;padding:13px;font:600 15px "Open Sans";display:flex;gap:8px;justify-content:center;align-items:center;transition:all .15s}
+.cta.press{background:var(--primary-h);transform:scale(.97)}
+.cta svg.i{width:17px;height:17px;stroke-width:2.4}
+
+/* ---------- Toast ---------- */
+.toast{position:absolute;top:60px;left:14px;right:14px;background:#fff;border:1px solid #BBF7D0;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;
+  box-shadow:0 10px 25px -10px rgba(15,23,42,.25);z-index:50;transform:translateY(calc(-100% - 80px));transition:transform .45s cubic-bezier(.32,.72,0,1)}
+.toast.on{transform:translateY(0)}
+.toast .ok{width:30px;height:30px;border-radius:50%;background:var(--ok);display:grid;place-items:center;color:#fff}
+.toast .ok svg.i{stroke-width:3}
+.toast b{font-size:13px;color:var(--deep);display:block}
+.toast small{font-size:11px;color:var(--text2)}
+
+/* ---------- Dedo ---------- */
+.finger{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(59,111,184,.22);border:2px solid rgba(255,255,255,.95);
+  box-shadow:0 4px 14px rgba(15,23,42,.3);z-index:90;pointer-events:none;opacity:0;left:300px;top:900px;
+  transition:left .8s cubic-bezier(.45,0,.2,1),top .8s cubic-bezier(.45,0,.2,1),opacity .3s,transform .15s}
+.finger.on{opacity:1}
+.finger.tap{transform:scale(.78);background:rgba(59,111,184,.4)}
+.ripple{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid rgba(59,111,184,.7);z-index:89;pointer-events:none;animation:rip .6s ease-out forwards}
+@keyframes rip{from{transform:scale(.6);opacity:1}to{transform:scale(2.1);opacity:0}}
+
+.fade-all{position:absolute;inset:0;background:var(--bg);z-index:95;opacity:0;pointer-events:none;transition:opacity .5s}
+.fade-all.on{opacity:1}
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+  <div class="phone"></div>
+  <div class="screen" id="screen">
+    <div class="island"></div>
+    <div class="statusbar"><span>9:41</span>
+      <span class="icons">
+        <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+        <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 2.2c2 0 3.8.8 5.1 2l1.1-1.1A8.8 8.8 0 0 0 7.5.6 8.8 8.8 0 0 0 1.3 3.1l1.1 1.1a7.2 7.2 0 0 1 5.1-2zm0 3.1c1.2 0 2.2.4 3 1.2l1.1-1.1a5.8 5.8 0 0 0-8.2 0l1.1 1.1c.8-.8 1.8-1.2 3-1.2zm0 3.1c-.5 0-.9.2-1.2.5L7.5 10l1.2-1.1c-.3-.3-.7-.5-1.2-.5z"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="1.6" fill="currentColor"/><rect x="22.5" y="4" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".4"/></svg>
+      </span>
+    </div>
+
+    <!-- HOME -->
+    <div class="app">
+      <div class="hdr">
+        <div class="logo"><svg style="height:20px;width:auto;display:block" viewBox="0 0 362 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M51.6169 89.9978C47.0686 93.3318 42.658 95.8431 38.3853 97.5318C34.1586 99.1771 29.4035 99.9998 24.1201 99.9998C19.296 99.9998 15.0463 99.1122 11.3709 97.3369C7.74139 95.5184 4.93887 93.072 2.96332 89.9978C0.987774 86.9236 0 83.5896 0 79.9958C0 75.1463 1.63098 71.0113 4.89293 67.5907C8.15488 64.1701 12.6343 61.8753 18.3312 60.7062C19.5258 60.4464 22.4891 59.8619 27.2212 58.9526C31.9533 58.0434 35.9963 57.2207 39.3501 56.4846C42.7499 55.7052 46.4254 54.7743 50.3765 53.6918C50.1467 49.0156 49.136 45.595 47.3442 43.4301C45.5984 41.2218 41.9459 40.1177 36.3868 40.1177C31.6088 40.1177 28.0022 40.7455 25.5673 42.0012C23.1782 43.2569 21.1108 45.1404 19.365 47.6517C17.6651 50.163 16.4476 51.83 15.7125 52.6527C15.0233 53.4321 13.5072 53.8217 11.1641 53.8217C9.05076 53.8217 7.21304 53.1939 5.65098 51.9383C4.13487 50.6393 3.37681 48.9939 3.37681 47.0022C3.37681 43.8847 4.54835 40.8538 6.89144 37.9095C9.23453 34.9652 12.887 32.5404 17.8488 30.6353C22.8107 28.7302 28.99 27.7776 36.3868 27.7776C44.6566 27.7776 51.1575 28.7085 55.8896 30.5704C60.6217 32.3889 63.9526 35.2899 65.8822 39.2734C67.8577 43.2569 68.8455 48.5393 68.8455 55.1207C68.8455 59.2774 68.8226 62.8062 68.7766 65.7072C68.7766 68.6082 68.7536 71.834 68.7077 75.3845C68.7077 78.7185 69.282 82.204 70.4306 85.8411C71.6251 89.4349 72.2223 91.7514 72.2223 92.7906C72.2223 94.6091 71.3035 96.2761 69.4658 97.7916C67.674 99.2637 65.6295 99.9998 63.3324 99.9998C61.4028 99.9998 59.4961 99.1555 57.6125 97.4668C55.7288 95.7349 53.7303 93.2452 51.6169 89.9978ZM50.3765 64.3433C47.6199 65.2959 43.5999 66.3134 38.3164 67.3959C33.0789 68.435 29.4494 69.2144 27.4279 69.734C25.4065 70.2103 23.4769 71.1845 21.6391 72.6567C19.8014 74.0855 18.8826 76.0989 18.8826 78.6968C18.8826 81.3814 19.9622 83.6762 22.1215 85.5813C24.2809 87.4432 27.1063 88.3741 30.598 88.3741C34.3194 88.3741 37.7421 87.6164 40.8663 86.1009C44.0363 84.5422 46.3564 82.5504 47.8266 80.1257C49.5265 77.4412 50.3765 73.0247 50.3765 66.8763V64.3433Z" fill="#163F79"/>
+<path d="M83.3335 89.0501V10.9499C83.3335 7.34389 84.3103 4.61741 86.2639 2.77045C88.2718 0.923483 90.958 0 94.3225 0C97.6871 0 100.4 0.923483 102.463 2.77045C104.525 4.57344 105.556 7.29991 105.556 10.9499V89.0501C105.556 92.7001 104.498 95.4485 102.381 97.2955C100.319 99.0985 97.6328 100 94.3225 100C91.0665 100 88.4074 99.0545 86.3453 97.1636C84.3374 95.2726 83.3335 92.5681 83.3335 89.0501Z" fill="#163F79"/>
+<path d="M171.458 89.7097V87.9287C168.981 90.6992 166.527 92.9639 164.094 94.7229C161.707 96.438 159.095 97.7352 156.257 98.6147C153.465 99.5382 150.402 100 147.069 100C142.655 100 138.556 99.0985 134.773 97.2955C131.035 95.4485 127.792 92.832 125.044 89.4459C122.297 86.0598 120.202 82.08 118.761 77.5066C117.365 72.9331 116.667 67.9859 116.667 62.6649C116.667 51.4072 119.482 42.6341 125.112 36.3456C130.742 30.0572 138.151 26.9129 147.339 26.9129C152.654 26.9129 157.136 27.8144 160.784 29.6174C164.432 31.3764 167.99 34.1029 171.458 37.7968V11.2137C171.458 7.51979 172.202 4.72735 173.688 2.83641C175.219 0.94547 177.381 0 180.174 0C182.966 0 185.106 0.879507 186.592 2.63852C188.123 4.35356 188.889 6.90413 188.889 10.2902V89.7097C188.889 93.1398 188.078 95.7124 186.457 97.4274C184.835 99.1425 182.741 100 180.174 100C177.651 100 175.557 99.1205 173.891 97.3614C172.269 95.5585 171.458 93.0079 171.458 89.7097ZM135.178 63.2586C135.178 68.1398 135.944 72.2955 137.475 75.7256C139.052 79.1556 141.191 81.7502 143.894 83.5092C146.596 85.2242 149.546 86.0818 152.744 86.0818C155.987 86.0818 158.937 85.2682 161.595 83.6411C164.297 81.9701 166.436 79.4415 168.013 76.0554C169.634 72.6253 170.445 68.3597 170.445 63.2586C170.445 58.4652 169.634 54.3535 168.013 50.9235C166.436 47.4494 164.274 44.8109 161.527 43.0079C158.825 41.1609 155.852 40.2375 152.609 40.2375C149.231 40.2375 146.213 41.1829 143.556 43.0739C140.898 44.9208 138.827 47.6033 137.34 51.1214C135.899 54.5954 135.178 58.6411 135.178 63.2586Z" fill="#3B6FB8"/>
+<path d="M277.778 63.8887C277.778 69.1806 276.936 74.0605 275.253 78.5283C273.57 82.9961 271.134 86.835 267.944 90.0448C264.755 93.2547 260.946 95.7272 256.516 97.4622C252.087 99.1539 247.104 99.9998 241.567 99.9998C236.074 99.9998 231.136 99.1323 226.75 97.3972C222.365 95.6621 218.556 93.1896 215.322 89.9798C212.133 86.7265 209.697 82.9094 208.014 78.5283C206.375 74.1039 205.555 69.224 205.555 63.8887C205.555 58.51 206.397 53.5867 208.08 49.1189C209.763 44.6511 212.177 40.834 215.322 37.6675C218.467 34.501 222.277 32.0719 226.75 30.3802C231.224 28.6451 236.163 27.7776 241.567 27.7776C247.059 27.7776 252.043 28.6451 256.516 30.3802C260.99 32.1153 264.822 34.5877 268.011 37.7976C271.2 41.0075 273.614 44.8246 275.253 49.2491C276.936 53.6735 277.778 58.5534 277.778 63.8887ZM259.573 63.8887C259.573 56.6448 257.934 51.0058 254.656 46.9718C251.422 42.9377 247.059 40.9207 241.567 40.9207C238.023 40.9207 234.901 41.8316 232.199 43.6535C229.497 45.4319 227.415 48.0779 225.953 51.5914C224.491 55.1049 223.76 59.204 223.76 63.8887C223.76 68.53 224.469 72.5857 225.887 76.0558C227.348 79.526 229.408 82.1937 232.066 84.0589C234.768 85.8807 237.935 86.7916 241.567 86.7916C247.059 86.7916 251.422 84.7746 254.656 80.7405C257.934 76.6631 259.573 71.0458 259.573 63.8887Z" fill="#3B6FB8"/>
+<path d="M361.111 78.1379C361.111 80.3501 360.388 82.7142 358.942 85.23C357.542 87.7459 355.372 90.1533 352.433 92.4522C349.541 94.7078 345.878 96.5297 341.446 97.9177C337.014 99.3058 332.021 99.9998 326.469 99.9998C314.666 99.9998 305.451 96.8116 298.826 90.4352C292.201 84.0155 288.889 75.4269 288.889 64.6695C288.889 57.3822 290.405 50.9407 293.438 45.3451C296.47 39.7496 300.856 35.4336 306.594 32.3972C312.333 29.3175 319.191 27.7776 327.169 27.7776C332.115 27.7776 336.64 28.4499 340.746 29.7946C344.898 31.1393 348.397 32.8743 351.243 34.9998C354.136 37.1253 356.329 39.4025 357.822 41.8316C359.361 44.2174 360.131 46.4513 360.131 48.5333C360.131 50.6588 359.268 52.4589 357.542 53.9337C355.862 55.4085 353.809 56.1459 351.383 56.1459C349.797 56.1459 348.467 55.7772 347.394 55.0398C346.368 54.2591 345.202 53.0228 343.895 51.3311C341.562 48.0345 339.113 45.562 336.547 43.9137C334.028 42.2654 330.808 41.4412 326.889 41.4412C321.244 41.4412 316.695 43.5016 313.243 47.6224C309.79 51.6998 308.064 57.2954 308.064 64.4092C308.064 67.7492 308.507 70.829 309.394 73.6484C310.28 76.4246 311.563 78.8103 313.243 80.8056C314.922 82.7575 316.952 84.254 319.331 85.2951C321.711 86.2927 324.323 86.7916 327.169 86.7916C330.995 86.7916 334.261 85.9674 336.967 84.3191C339.72 82.6708 342.146 80.1549 344.245 76.7716C345.412 74.7762 346.671 73.2147 348.024 72.0869C349.377 70.9591 351.033 70.3952 352.993 70.3952C355.326 70.3952 357.262 71.2193 358.802 72.8677C360.341 74.516 361.111 76.2727 361.111 78.1379Z" fill="#3B6FB8"/>
+</svg></div>
+        <div class="ib">
+          <div><svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div><svg class="i" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        </div>
+      </div>
+
+      <div class="scroll">
+        <div class="hero">
+          <div>
+            <h1>¡Hola Laura!</h1>
+            <p>Falta: Agua, Calorías y Pasos.</p>
+          </div>
+          <div class="arcs" id="arcs">
+            <svg viewBox="0 0 170 96">
+              <path d="M10,88 A75,75 0 0 1 160,88" stroke="#E6F3FF" stroke-width="11"/>
+              <path d="M25,88 A60,60 0 0 1 145,88" stroke="#FFEFE3" stroke-width="11"/>
+              <path d="M40,88 A45,45 0 0 1 130,88" stroke="#E7ECF3" stroke-width="11"/>
+              <path id="arcW" d="M10,88 A75,75 0 0 1 160,88" stroke="var(--water)" stroke-width="11" pathLength="100" stroke-dasharray="0 100"/>
+              <path id="arcC" d="M25,88 A60,60 0 0 1 145,88" stroke="var(--cal)" stroke-width="11" pathLength="100" stroke-dasharray="0 100" style="transition:stroke-dasharray 1.4s cubic-bezier(.4,0,.2,1)"/>
+              <path id="arcS" d="M40,88 A45,45 0 0 1 130,88" stroke="var(--steps)" stroke-width="11" pathLength="100" stroke-dasharray="0 100"/>
+            </svg>
+            <div class="badge" id="bW" style="background:var(--water)"><svg class="i" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></div>
+            <div class="badge" id="bC" style="background:var(--cal)"><svg class="i" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></div>
+            <div class="badge" id="bS" style="background:var(--steps)"><svg class="i" viewBox="0 0 24 24"><path d="M4 16v-2.38C4 11.5 3 10.5 3 8c0-2.72 1.5-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1-3.12 1-5.62 0-2.72-1.5-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/></svg></div>
+          </div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-t"><h2>Mediciones</h2><a>Ver resumen</a></div>
+          <div class="grid">
+            <div class="card">
+              <div class="t"><svg class="i" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>Presión<span class="chip">Registro diario</span></div>
+              <div class="s">Hoy</div>
+              <div class="val"><b>120</b><small>mmHg</small></div>
+            </div>
+            <div class="card">
+              <div class="t">Peso<span class="chip">Registro semanal</span></div>
+              <div class="s">Hoy</div>
+              <div class="val"><b>71</b><small>kg</small></div>
+            </div>
+          </div>
+
+          <div class="sec-t"><h2>Hábitos de hoy</h2></div>
+          <div class="grid">
+            <div class="card cal" id="calCard">
+              <div class="t" style="color:var(--primary)"><svg class="i" viewBox="0 0 24 24" style="color:var(--cal)"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>Calorías</div>
+              <div class="val" style="align-items:center"><b id="calNum">1400</b><small>kcal</small>
+                <div class="camb" id="camBtn"><svg class="i" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></div>
+              </div>
+              <div class="meta">Meta: 2500 kcal</div>
+              <div class="bar"><i id="calBar" style="width:56%;background:var(--cal)"></i></div>
+              <div class="pct" id="calPct" style="color:var(--cal)">56% completado</div>
+              <div class="plus" id="plus">+420 kcal</div>
+            </div>
+            <div class="card">
+              <div class="t"><svg class="i" viewBox="0 0 24 24" style="color:var(--water)"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>Agua</div>
+              <div class="val" style="align-items:center"><b>5</b><small>vasos</small><div class="pm"><span>−</span><span>+</span></div></div>
+              <div class="meta">Meta: 8 vasos</div>
+              <div class="bar"><i style="width:63%;background:var(--water)"></i></div>
+              <div class="pct" style="color:var(--water)">63% completado</div>
+            </div>
+            <div class="card">
+              <div class="t"><svg class="i" viewBox="0 0 24 24" style="color:var(--move)"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>Movimiento</div>
+              <div class="val"><b>15</b><small>min</small></div>
+              <div class="meta">Meta: 30 min</div>
+              <div class="bar"><i style="width:50%;background:var(--move)"></i></div>
+              <div class="pct" style="color:var(--move)">50% completado</div>
+            </div>
+            <div class="card">
+              <div class="t"><svg class="i" viewBox="0 0 24 24" style="color:var(--steps)"><path d="M4 16v-2.38C4 11.5 3 10.5 3 8c0-2.72 1.5-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1-3.12 1-5.62 0-2.72-1.5-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/></svg>Pasos</div>
+              <div class="val"><b>500</b><small>pasos</small></div>
+              <div class="meta">Meta: 10.000 pasos</div>
+              <div class="bar"><i style="width:5%;background:var(--steps)"></i></div>
+              <div class="pct" style="color:var(--steps)">5% completado</div>
+            </div>
+          </div>
+
+          <div class="sec-t"><h2>Recordatorio</h2></div>
+          <div class="rem"><span>Vitamina B12</span><span>08:00 <i class="cb"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i></span></div>
+          <div class="rem"><span>Aspirina</span><span>10:00 <i class="cb"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i></span></div>
+          <div class="rem"><span>Aspirina</span><span>14:00 <i class="cb"></i></span></div>
+        </div>
+      </div>
+
+      <div class="nav">
+        <div><svg class="i" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>Nutrición</div>
+        <div><svg class="i" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>Mi Salud</div>
+        <div class="on"><svg class="i" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</div>
+        <div><svg class="i" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>Agenda</div>
+        <div><svg class="i" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>ChatDoc</div>
+      </div>
+    </div>
+
+    <!-- Hoja: registrar comida -->
+    <div class="scrim" id="scrim"></div>
+    <div class="sheet" id="sheet">
+      <div class="handle"></div>
+      <div class="sh-t"><h3>Registrar comida</h3><span class="x"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span></div>
+      <p class="sh-sub">¿Qué comida quieres registrar?</p>
+      <div class="meals" id="meals"><span>Desayuno</span><span id="mAlm">Almuerzo</span><span>Merienda</span><span>Cena</span></div>
+      <div class="opt primary" id="optPhoto">
+        <div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></div>
+        <div><b>Tomar foto</b><small>Fotografía tu plato</small></div>
+      </div>
+      <div class="opt sec2">
+        <div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></div>
+        <div><b>Escribir</b><small>Describe lo que comiste</small></div>
+      </div>
+      <div class="ai-note"><svg class="i" viewBox="0 0 24 24"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/></svg>Aldoc calcula las calorías por ti</div>
+    </div>
+
+    <!-- Cámara -->
+    <div class="cam" id="cam">
+      <div class="top"><span class="x"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span>Almuerzo</span><span style="width:32px"></span></div>
+      <div class="view">
+        <svg class="food" viewBox="0 0 300 300" id="foodSvg">
+          <defs>
+            <radialGradient id="pl" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".85" stop-color="#EEF1F4"/><stop offset="1" stop-color="#D5DBE2"/></radialGradient>
+          </defs>
+          <ellipse cx="150" cy="160" rx="140" ry="136" fill="rgba(0,0,0,.35)"/>
+          <circle cx="150" cy="150" r="138" fill="url(#pl)"/>
+          <circle cx="150" cy="150" r="104" fill="#F7F9FB" stroke="#E5E9EE" stroke-width="2"/>
+          <!-- quinoa -->
+          <g fill="#E9D7A8"><circle cx="105" cy="185" r="38"/><circle cx="130" cy="205" r="30"/></g>
+          <g fill="#D9C08A"><circle cx="95" cy="178" r="2.5"/><circle cx="110" cy="195" r="2.5"/><circle cx="122" cy="176" r="2.5"/><circle cx="135" cy="210" r="2.5"/><circle cx="100" cy="200" r="2.5"/><circle cx="118" cy="212" r="2.5"/><circle cx="88" cy="190" r="2.5"/></g>
+          <!-- hojas verdes -->
+          <g fill="#5FA83A"><ellipse cx="110" cy="110" rx="34" ry="20" transform="rotate(-30 110 110)"/><ellipse cx="140" cy="95" rx="30" ry="17" transform="rotate(15 140 95)"/></g>
+          <g fill="#7CC24E"><ellipse cx="95" cy="130" rx="26" ry="15" transform="rotate(20 95 130)"/><ellipse cx="128" cy="118" rx="22" ry="13" transform="rotate(-50 128 118)"/></g>
+          <!-- pollo -->
+          <g fill="#D8A15E" stroke="#B07A3A" stroke-width="2"><rect x="165" y="100" width="60" height="24" rx="10" transform="rotate(18 195 112)"/><rect x="160" y="132" width="62" height="24" rx="10" transform="rotate(10 191 144)"/><rect x="158" y="164" width="58" height="23" rx="10" transform="rotate(4 187 175)"/></g>
+          <g stroke="#9A6830" stroke-width="2" opacity=".6"><path d="M178 108l6 14M196 112l6 14M176 140l4 14M194 142l4 14M174 170l2 14M192 171l2 14"/></g>
+          <!-- tomates -->
+          <g fill="#E2453C"><circle cx="160" cy="215" r="14"/><circle cx="188" cy="208" r="12"/></g>
+          <g fill="#F7A29C"><circle cx="156" cy="211" r="4"/><circle cx="185" cy="204" r="3.5"/></g>
+          <!-- palta -->
+          <g><ellipse cx="210" cy="198" rx="20" ry="13" fill="#B6D46A" transform="rotate(-20 210 198)"/><ellipse cx="214" cy="196" rx="13" ry="8" fill="#DCEB9E" transform="rotate(-20 214 196)"/></g>
+        </svg>
+        <div class="frame"><i></i><i></i><i></i><i></i></div>
+        <div class="scan"></div>
+        <div class="tags">
+          <div class="tag" id="t1" style="left:58px;top:150px">Lechuga</div>
+          <div class="tag" id="t2" style="left:236px;top:205px">Pollo grillado</div>
+          <div class="tag" id="t3" style="left:62px;top:330px">Quinoa</div>
+          <div class="tag" id="t4" style="left:232px;top:330px">Palta</div>
+        </div>
+        <div class="hint" id="hint">Centra tu plato en el recuadro</div>
+      </div>
+      <div class="analyzing"><span class="spin"></span>Analizando tu comida…</div>
+      <div class="shutter-row" id="shutterRow">
+        <span class="side"><svg class="i" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg></span>
+        <span class="shutter" id="shutter"><i></i></span>
+        <span class="side" style="opacity:0"></span>
+      </div>
+      <div class="flash" id="flash"></div>
+    </div>
+
+    <!-- Resultado -->
+    <div class="sheet res" id="res">
+      <div class="handle"></div>
+      <div class="res-head">
+        <div class="thumb" id="thumb"></div>
+        <div>
+          <b>Ensalada de pollo con quinoa</b>
+          <small>Almuerzo · 13:15</small><br>
+          <span class="ai-chip"><svg class="i" viewBox="0 0 24 24"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/></svg>Detectado por IA</span>
+        </div>
+      </div>
+      <div class="kcal-box">
+        <span class="l"><svg class="i" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>Calorías</span>
+        <span class="r"><b id="resKcal">0</b><small>kcal</small></span>
+      </div>
+      <div class="macros">
+        <div><small>Grasa</small><b><span id="mG">0</span> gr.</b><em id="eG" style="background:#F59E0B"></em></div>
+        <div><small>Carbo.</small><b><span id="mC">0</span> gr.</b><em id="eC" style="background:var(--move)"></em></div>
+        <div><small>Proteína</small><b><span id="mP">0</span> gr.</b><em id="eP" style="background:var(--steps)"></em></div>
+      </div>
+      <button class="cta" id="cta"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Agregar a mi día</button>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+      <span class="ok"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <div><b>Almuerzo registrado</b><small>Ensalada de pollo con quinoa · 420 kcal</small></div>
+    </div>
+
+    <div class="home-ind"></div>
+    <div class="fade-all" id="fadeAll"></div>
+  </div>
+  <div class="finger" id="finger"></div>
+</div>
+
+<div class="caption">
+  <div class="step" id="capStep">Paso 1 de 4</div>
+  <div class="txt" id="capTxt">Desde el Home, toca la cámara en Calorías</div>
+</div>
+<div class="controls">
+  <div class="dots" id="dots"><span></span><span></span><span></span><span></span></div>
+  <button class="btn-replay" id="replay">↻ Reiniciar</button>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const stage = $('stage'), screen = $('screen'), finger = $('finger');
+
+/* ---- Escalar el teléfono para que quepa en pantalla ---- */
+function fit(){
+  const availH = window.innerHeight - 130, availW = window.innerWidth - 32;
+  const s = Math.min(1, availH / 898, availW / 426);
+  stage.style.transform = `scale(${s})`;
+  stage.style.margin = `${(874*(s-1))/2}px ${(402*(s-1))/2}px`;
+}
+window.addEventListener('resize', fit); fit();
+
+/* ---- Arcos del hero ---- */
+const ARCS = { W:{r:75,el:'arcW',b:'bW'}, C:{r:60,el:'arcC',b:'bC'}, S:{r:45,el:'arcS',b:'bS'} };
+function setArc(k, p){
+  const a = ARCS[k]; const pct = Math.max(p, .02);
+  $(a.el).setAttribute('stroke-dasharray', `${pct*100} 100`);
+  const th = Math.PI * (1 - pct), cx = 85, cy = 88;
+  const x = cx + a.r * Math.cos(th), y = cy - a.r * Math.sin(th);
+  $(a.b).style.left = (x/170*100) + '%'; $(a.b).style.top = (y/96*100) + '%';
+}
+
+/* ---- Utilidades de animación ---- */
+let runId = 0;
+const wait = ms => new Promise((res, rej) => { const id = runId; setTimeout(() => id === runId ? res() : rej('stop'), ms); });
+function pos(el){
+  const r = el.getBoundingClientRect(), s = stage.getBoundingClientRect(), k = s.width / 402;
+  return { x: (r.left - s.left + r.width/2) / k, y: (r.top - s.top + r.height/2) / k };
+}
+async function moveTo(el, dur = 800){
+  const p = pos(el);
+  finger.style.transitionDuration = `${dur}ms, ${dur}ms, .3s, .15s`;
+  finger.style.left = p.x + 'px'; finger.style.top = p.y + 'px';
+  await wait(dur);
+}
+async function tap(el, pressEl){
+  finger.classList.add('tap'); if (pressEl) pressEl.classList.add('press');
+  const r = document.createElement('div'); r.className = 'ripple';
+  r.style.left = finger.style.left; r.style.top = finger.style.top; stage.appendChild(r);
+  setTimeout(() => r.remove(), 650);
+  await wait(160);
+  finger.classList.remove('tap');
+  await wait(120);
+  if (pressEl) pressEl.classList.remove('press');
+}
+function count(el, from, to, dur){
+  const t0 = performance.now(), id = runId;
+  return new Promise(res => {
+    (function f(t){
+      if (id !== runId) return res();
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(from + (to - from) * e);
+      k < 1 ? requestAnimationFrame(f) : res();
+    })(t0);
+  });
+}
+function caption(n, txt){
+  $('capStep').textContent = `Paso ${n} de 4`;
+  $('capTxt').textContent = txt;
+  [...$('dots').children].forEach((d, i) => d.classList.toggle('on', i === n - 1));
+}
+
+/* ---- Estado inicial ---- */
+function reset(){
+  ['scrim','sheet','cam','res','toast','fadeAll'].forEach(id => $(id).classList.remove('on'));
+  $('cam').classList.remove('focus','scanning'); screen.classList.remove('dark-status');
+  ['t1','t2','t3','t4'].forEach(id => $(id).classList.remove('on'));
+  $('mAlm').classList.remove('on'); $('hint').style.opacity = 1; $('shutterRow').style.opacity = 1;
+  $('calNum').textContent = '1400'; $('calBar').style.width = '56%'; $('calPct').textContent = '56% completado';
+  $('calCard').classList.remove('glow'); $('plus').classList.remove('show');
+  $('resKcal').textContent = '0'; ['mG','mC','mP'].forEach(id => $(id).textContent = '0');
+  ['eG','eC','eP'].forEach(id => $(id).style.width = '0');
+  finger.classList.remove('on'); finger.style.transitionDuration = '0s'; finger.style.left = '320px'; finger.style.top = '940px';
+  setArc('W', .63); setArc('C', .56); setArc('S', .05);
+  caption(1, 'Desde el Home, toca la cámara en Calorías');
+}
+
+/* ---- Guion ---- */
+async function play(){
+  reset();
+  await wait(1400);
+  // 1. Tocar cámara
+  finger.classList.add('on');
+  await moveTo($('camBtn'), 1000);
+  await wait(200);
+  await tap($('camBtn'), $('camBtn'));
+  $('scrim').classList.add('on'); $('sheet').classList.add('on');
+  await wait(700);
+
+  // 2. Elegir comida y tomar foto
+  caption(2, 'Elige la comida y toma una foto de tu plato');
+  await moveTo($('mAlm'), 700);
+  await tap($('mAlm')); $('mAlm').classList.add('on');
+  await wait(450);
+  await moveTo($('optPhoto'), 650);
+  await tap($('optPhoto'), $('optPhoto'));
+  await wait(150);
+  $('cam').classList.add('on'); screen.classList.add('dark-status');
+  $('sheet').classList.remove('on'); $('scrim').classList.remove('on');
+  await wait(400);
+  $('cam').classList.add('focus');
+  await wait(1000);
+  await moveTo($('shutter'), 700);
+  await wait(200);
+  await tap($('shutter'), $('shutter'));
+  $('flash').classList.remove('go'); void $('flash').offsetWidth; $('flash').classList.add('go');
+  $('hint').style.opacity = 0; $('shutterRow').style.opacity = 0;
+  finger.classList.remove('on');
+
+  // 3. La IA analiza
+  caption(3, 'Aldoc reconoce los alimentos y calcula las calorías');
+  await wait(300);
+  $('cam').classList.add('scanning');
+  for (const t of ['t1','t2','t3','t4']) { await wait(380); $(t).classList.add('on'); }
+  await wait(700);
+  $('cam').classList.remove('scanning');
+  $('thumb').innerHTML = $('foodSvg').outerHTML.replace('id="foodSvg"','').replace(/class="food"/,'').replace(/id="pl"/,'id="pl2"').replace('url(#pl)','url(#pl2)');
+  $('res').classList.add('on');
+  await wait(400);
+  count($('resKcal'), 0, 420, 1000); count($('mG'), 0, 14, 1000); count($('mC'), 0, 38, 1000); count($('mP'), 0, 32, 1000);
+  $('eG').style.width = '40%'; $('eC').style.width = '70%'; $('eP').style.width = '60%';
+  await wait(1600);
+  finger.style.transitionDuration = '0s'; finger.style.left = '300px'; finger.style.top = '900px';
+  await wait(30); finger.classList.add('on');
+  await moveTo($('cta'), 800);
+  await wait(200);
+  await tap($('cta'), $('cta'));
+
+  // 4. Se suma en el Home
+  caption(4, 'Las calorías se suman al instante en tu Home');
+  $('res').classList.remove('on'); $('cam').classList.remove('on','focus'); screen.classList.remove('dark-status');
+  finger.classList.remove('on');
+  ['t1','t2','t3','t4'].forEach(id => $(id).classList.remove('on'));
+  await wait(450);
+  $('toast').classList.add('on');
+  $('calCard').classList.add('glow'); $('plus').classList.add('show');
+  await wait(300);
+  $('calBar').style.width = '73%'; setArc('C', .73);
+  await count($('calNum'), 1400, 1820, 1400);
+  $('calNum').classList.remove('pop'); void $('calNum').offsetWidth; $('calNum').classList.add('pop');
+  $('calPct').textContent = '73% completado';
+  await wait(1500);
+  $('toast').classList.remove('on');
+  await wait(1600);
+  $('calCard').classList.remove('glow');
+  await wait(900);
+  $('fadeAll').classList.add('on');
+  await wait(600);
+  reset();
+  await wait(50);
+  $('fadeAll').classList.remove('on');
+}
+
+async function loop(){
+  const id = ++runId;
+  while (id === runId) { try { await play(); } catch (e) { return; } }
+}
+$('replay').addEventListener('click', loop);
+// Empieza cuando el teléfono está a la vista. Con movimiento reducido, solo al presionar Reiniciar.
+document.fonts.ready.then(() => {
+  reset();
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  new IntersectionObserver(([entry], observer) => {
+    if (entry.isIntersecting) { observer.disconnect(); loop(); }
+  }, { threshold: .3 }).observe(stage);
+});
+</script>
+</body>
+</html>

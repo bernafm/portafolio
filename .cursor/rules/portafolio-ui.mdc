@@ -1,0 +1,16 @@
+---
+description: Cómo implementar UI del portafolio con los tokens y las specs.
+globs: "**/*.{css,scss,tsx,jsx,vue,svelte,html}"
+alwaysApply: false
+---
+
+# Portafolio — implementación UI
+
+Usa solo variables semánticas de `context/tokens.css`. Si falta un valor, agrégalo en `tokens.css` y `tokens.json` juntos. No dejes hex sueltos en componentes (excepción: la réplica de Acierta usa sus propios tokens).
+
+- Un `h1` por página. Orden de secciones según `context/specs.md`.
+- Enlace de texto: `.text-link`. Botones: `.button-primary` (uno por vista) y `.button-secondary`.
+- Proyectos: `.card` con `.card-cool` o `.card-warm`.
+- Foco visible con `var(--focus-ring)`; sobre oscuro, `var(--focus-ring-inverse)`.
+- Transiciones solo con `--motion-hover` o `--motion-enter`.
+- `<html lang="es">`. Imágenes con `alt` real o vacío si son decorativas.
