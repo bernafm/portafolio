@@ -16,7 +16,7 @@ Español, directo y concreto. Frases cortas, sin lenguaje de marketing. La frase
 | Color | HEX | Rol |
 | --- | --- | --- |
 | Charcoal | `#20232D` | Texto, estructura, panel oscuro |
-| Periwinkle | `#8295F4` | Acento digital, acción secundaria, bloque de contacto |
+| Periwinkle | `#8295F4` | Acento digital, acción secundaria |
 | Vermilion | `#E34F35` | Acción primaria y marcas |
 | Ice blue | `#DCE3F8` | Superficie de proyecto fría, texto sobre oscuro |
 | Coral | `#F19A83` | Detalle cálido en hover |
@@ -27,14 +27,14 @@ Español, directo y concreto. Frases cortas, sin lenguaje de marketing. La frase
 
 Dos valores fuera de la paleta: `#596070` (texto secundario, definido en el documento de referencia) y `#FFFFFF` (superficie y texto del botón primario, presente en la imagen). No se agregan más sin justificarlo.
 
-Proporción orientativa del inicio: fondo claro primero, carboncillo para estructura, un bloque bígaro, bermellón solo en acciones y marcas, superficies frías y cálidas en proyectos.
+Proporción orientativa del inicio: fondo claro primero, carboncillo para estructura, bígaro en detalles, bermellón solo en acciones y marcas, superficies frías y cálidas en proyectos.
 
 ## Contraste verificado
 
 | Texto | Fondo | Ratio | Uso |
 | --- | --- | --- | --- |
 | Charcoal | Canvas | 13,8 | Todo texto |
-| Charcoal | Periwinkle | 5,6 | Botón secundario, chip, contacto |
+| Charcoal | Periwinkle | 5,6 | Botón secundario, chip |
 | Slate | Canvas | 5,6 | Texto secundario |
 | Slate | Blush | 4,4 | No pasa: usar charcoal |
 | White | Vermilion | 3,9 | Solo texto grande (19px bold) |
@@ -45,7 +45,7 @@ Proporción orientativa del inicio: fondo claro primero, carboncillo para estruc
 
 ## Tipografía
 
-Manrope (700, 800) para títulos. Inter (400, 500, 600) para texto e interfaz. Sin serif. Geist solo dentro de la réplica del tablero de Acierta.
+Manrope (700, 800) para títulos. Inter (400, 500, 600) para texto e interfaz. Sin serif. Geist solo dentro de la réplica del tablero de Acierta. Las tipografías de cada producto (Geist, Open Sans, IBM Plex Mono) aparecen en la muestra de su marca.
 
 ## Forma
 

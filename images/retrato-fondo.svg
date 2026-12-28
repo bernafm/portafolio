@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480">
+  <!-- Chromatic Studio. Paleta de contacto.svg. -->
+  <path d="M40 480V184A160 160 0 0 1 360 184V480Z" fill="#DCE3F8" />
+  <path d="M0 480V352A128 128 0 0 1 128 480Z" fill="#EAD4CC" />
+  <circle cx="44" cy="92" r="26" fill="#F19A83" />
+  <path d="M360 30C363 46 370 53 386 56C370 59 363 66 360 82C357 66 350 59 334 56C350 53 357 46 360 30Z" fill="#20232D" />
+</svg>

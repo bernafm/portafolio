@@ -7,10 +7,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&family=Open+Sans:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles.css?v=34" />
+    <link rel="stylesheet" href="/styles.css?v=49" />
   </head>
   <body>
     <div class="shell">
@@ -21,8 +21,7 @@
         </button>
         <ul class="nav-links" id="site-nav">
           <li><a href="/trabajo" aria-current="page">Trabajo</a></li>
-          <li><a href="/acerca/">Acerca</a></li>
-          <li><a href="/#contacto">Contacto</a></li>
+          <li><a href="/contacto/">Contacto</a></li>
         </ul>
       </header>
 
@@ -30,7 +29,7 @@
         <article class="case">
           <a class="text-link back" href="/trabajo">Volver a Trabajo</a>
           <div class="case-title-row">
-            <h1 class="h1">Aldoc</h1>
+            <h1 class="h1"><img class="title-logo" src="/images/aldoc/logo.svg" alt="Aldoc" width="362" height="100" /></h1>
             <p class="case-title-link">
               <a class="text-link" href="https://web.aldoc.cl" target="_blank" rel="noopener">Ver Aldoc ↗</a>
             </p>
@@ -38,11 +37,11 @@
           <div class="case-rows">
             <section class="case-row">
               <h2 class="case-heading">Rol</h2>
-              <p>[completar]</p>
+              <p>Diseño de producto</p>
             </section>
             <section class="case-row">
               <h2 class="case-heading">Alcance</h2>
-              <p>Proyecto integral para pacientes y profesionales de la salud</p>
+              <p>Proyecto integral para pacientes, profesionales de la salud y centros médicos</p>
             </section>
             <section class="case-row">
               <h2 class="case-heading">Stack</h2>
@@ -61,37 +60,196 @@
                 </p>
               </div>
             </section>
+            <section class="case-row">
+              <h2 class="case-heading">Marca</h2>
+              <div class="case-row-body">
+                <div class="brand-logo">
+                  <img src="/images/aldoc/logo.svg" alt="Logo de Aldoc" width="362" height="100" />
+                </div>
+                <ul class="brand-colors" aria-label="Colores base">
+                  <li>
+                    <span class="brand-swatch" style="background: #163F79"></span>
+                    <span>Azul profundo</span>
+                    <span class="brand-hex">#163F79</span>
+                  </li>
+                  <li>
+                    <span class="brand-swatch" style="background: #3B6FB8"></span>
+                    <span>Azul Aldoc</span>
+                    <span class="brand-hex">#3B6FB8</span>
+                  </li>
+                  <li>
+                    <span class="brand-swatch" style="background: #79C3FF"></span>
+                    <span>Azul claro</span>
+                    <span class="brand-hex">#79C3FF</span>
+                  </li>
+                  <li>
+                    <span class="brand-swatch" style="background: #CFE9FF"></span>
+                    <span>Celeste</span>
+                    <span class="brand-hex">#CFE9FF</span>
+                  </li>
+                </ul>
+                <div class="brand-type" style="--brand-font: 'Open Sans'">
+                  <span class="brand-specimen" aria-hidden="true">Aa</span>
+                  <p><strong>Open Sans</strong> en la web y en la app.</p>
+                </div>
+              </div>
+            </section>
           </div>
         </article>
 
+        <section class="case-inside how-section">
+          <h2 class="h2 case-section-title">Cómo funciona</h2>
+          <p class="case-intro">La paciente registra una comida con una foto en la app y la profesional la revisa en la web.</p>
+          <iframe class="how-demo" src="/trabajo/aldoc/como-funciona.html" title="Animación: de la foto en la app a la ficha clínica en la web"></iframe>
+        </section>
+
         <section class="case-landing">
-          <h2 class="h2 case-section-title">La landing</h2>
+          <h2 class="h2 case-section-title">Landing</h2>
           <div class="preview-frame landing-frame">
-            <iframe src="https://www.aldoc.cl/personas" title="Landing de Aldoc para personas"></iframe>
+            <iframe src="/trabajo/aldoc/landing/" title="Landing de Aldoc para personas"></iframe>
+          </div>
+          <p class="landing-hint">Desplázate dentro del recuadro para recorrer la landing.</p>
+        </section>
+
+        <section class="case-inside">
+          <h2 class="h2 case-section-title">Pacientes</h2>
+          <div class="app-split">
+            <div class="case-rows">
+              <section class="case-row">
+                <h3 class="case-heading">Qué muestra</h3>
+                <p>
+                  Cómo se registra una comida con una foto: desde el Home se toca la cámara en
+                  Calorías, Aldoc reconoce los alimentos, calcula calorías y macros, y la suma al día.
+                </p>
+              </section>
+              <section class="case-row">
+                <h3 class="case-heading">Decisiones</h3>
+                <div class="case-row-body">
+                  <p><strong>Problema:</strong> Anotar cada alimento a mano toma tiempo, y sin ese registro el profesional no ve qué pasó entre consultas.</p>
+                  <p><strong>Decisión:</strong> La cámara está en la tarjeta de Calorías del Home. Aldoc reconoce los alimentos y estima calorías y macros; escribir queda como alternativa.</p>
+                  <p><strong>A cambio:</strong> Una foto no muestra bien porciones ni ingredientes, así que el resultado es una estimación que se puede editar.</p>
+                </div>
+              </section>
+            </div>
+            <iframe class="app-demo" src="/trabajo/aldoc/registro-comida.html" title="Animación: registrar una comida con una foto en Aldoc"></iframe>
           </div>
         </section>
 
         <section class="case-inside">
-          <h2 class="h2 case-section-title">La app</h2>
+          <div class="case-title-row">
+            <h2 class="h2 case-section-title">Profesionales</h2>
+            <p class="case-title-link">
+              <a class="text-link" href="https://www.aldoc.cl/profesionales" target="_blank" rel="noopener">Ver la web para profesionales ↗</a>
+            </p>
+          </div>
+          <p class="case-intro">La web donde el profesional de la salud prepara sus consultas y sigue a sus pacientes.</p>
+          <div class="preview-frame landing-frame">
+            <iframe src="/trabajo/aldoc/profesionales/" title="Landing de Aldoc para profesionales"></iframe>
+          </div>
+          <p class="landing-hint">Desplázate dentro del recuadro para recorrer la landing.</p>
+
+          <h3 class="case-subtitle">La plataforma para nutricionistas</h3>
+          <p class="case-intro">Esta es la interfaz de nutricionistas.</p>
+          <div class="product-grid">
+            <figure class="product-shot product-shot-wide">
+              <img src="/images/aldoc/nut-dashboard.jpg" alt="Dashboard de nutricionista con el menú lateral, próximas consultas y total de consultas" width="1024" height="458" loading="lazy" />
+              <figcaption><h4 class="case-heading">Dashboard</h4><p>El día del nutricionista: sus próximas consultas, el total del período y el menú con pacientes, agenda, pautas y recetas.</p></figcaption>
+            </figure>
+            <figure class="product-shot product-shot-wide">
+              <img src="/images/aldoc/nut-pautas-recetas.jpg" alt="Tarjetas de pacientes y, debajo, tres recetas con foto y sus valores nutricionales" width="1024" height="544" loading="lazy" />
+              <figcaption><h4 class="case-heading">Pacientes, pautas y recetas</h4><p>Pacientes totales, en riesgo y atendidos. Debajo, las pautas recientes o las recetas, con calorías, proteínas y carbohidratos.</p></figcaption>
+            </figure>
+          </div>
+          <p class="case-intro product-note">Maquetas de diseño para la misma interfaz, con datos de muestra.</p>
+          <div class="product-grid">
+            <figure class="product-shot">
+              <img src="/images/aldoc/pro-configuracion.jpg" alt="Cuatro tarjetas de configuración: medidas, recetario, pautas alimentarias y personalización de pautas" width="1600" height="766" loading="lazy" />
+              <figcaption><h4 class="case-heading">Configuración de consulta</h4><p>Medidas, recetario, pautas y personalización.</p></figcaption>
+            </figure>
+            <figure class="product-shot">
+              <img src="/images/aldoc/pro-personalizacion.jpg" alt="Vista previa de una hoja de pauta a la izquierda y campos para completarla a la derecha" width="1600" height="1081" loading="lazy" />
+              <figcaption><h4 class="case-heading">Personalización de pautas</h4><p>El encabezado y el pie de la pauta que recibe el paciente.</p></figcaption>
+            </figure>
+            <figure class="product-shot">
+              <img src="/images/aldoc/pro-recetas.jpg" alt="Recetario con filtros y tarjetas de recetas bajo el título Creadas por mí" width="1600" height="1074" loading="lazy" />
+              <figcaption><h4 class="case-heading">Recetario</h4><p>Preparaciones reutilizables, con porciones, ingredientes y tiempo.</p></figcaption>
+            </figure>
+            <figure class="product-shot">
+              <img src="/images/aldoc/pro-pautas.jpg" alt="Listado de pautas alimentarias con filtros y sus calorías totales" width="1600" height="1074" loading="lazy" />
+              <figcaption><h4 class="case-heading">Pautas alimentarias</h4><p>Planes por objetivo, con comidas, recetas y calorías.</p></figcaption>
+            </figure>
+          </div>
+
+          <h3 class="case-subtitle">Decisiones de diseño</h3>
           <div class="case-rows">
             <section class="case-row">
-              <h3 class="case-heading">Qué muestra</h3>
-              <p>
-                Cómo se registra una comida con una foto: desde el Home se toca la cámara en
-                Calorías, Aldoc reconoce los alimentos, calcula calorías y macros, y la suma al día.
-              </p>
+              <h4 class="case-heading">Un panel vacío dice qué hacer</h4>
+              <div class="case-row-body">
+                <p><strong>Problema:</strong> Una cuenta nueva no tiene pacientes ni consultas que mostrar.</p>
+                <p><strong>Decisión:</strong> Cada bloque explica qué va a aparecer ahí, y el de pacientes ofrece agregar el primero.</p>
+                <p><strong>A cambio:</strong> Hasta que haya datos, el panel es sobre todo texto.</p>
+              </div>
             </section>
             <section class="case-row">
-              <h3 class="case-heading">Decisiones</h3>
-              <p>[completar]</p>
+              <h4 class="case-heading">Preparar antes de atender</h4>
+              <div class="case-row-body">
+                <p><strong>Problema:</strong> Medidas, recetas y pautas se reutilizan entre pacientes y no conviene armarlas durante la consulta.</p>
+                <p><strong>Decisión:</strong> «Configuración de consulta» las reúne en un solo lugar, cada una con su conteo.</p>
+                <p><strong>A cambio:</strong> Es un paso más antes de la primera consulta.</p>
+              </div>
+            </section>
+            <section class="case-row">
+              <h4 class="case-heading">Lo propio va primero</h4>
+              <div class="case-row-body">
+                <p><strong>Problema:</strong> En un solo listado, las recetas del profesional se mezclan con las del catálogo de Aldoc.</p>
+                <p><strong>Decisión:</strong> Dos secciones: «Creadas por mí» arriba y «Sugeridas por Aldoc» debajo.</p>
+                <p><strong>A cambio:</strong> Las sugerencias quedan más abajo y cuesta más descubrirlas.</p>
+              </div>
+            </section>
+            <section class="case-row">
+              <h4 class="case-heading">La hoja se ve mientras se completa</h4>
+              <div class="case-row-body">
+                <p><strong>Problema:</strong> El profesional necesita saber cómo verá el paciente el encabezado y el pie de su pauta.</p>
+                <p><strong>Decisión:</strong> Vista previa a la izquierda, campos a la derecha y cambios que se guardan al confirmar.</p>
+                <p><strong>A cambio:</strong> Las dos columnas piden ancho, y la hoja muestra marcadores donde todavía no hay datos.</p>
+              </div>
             </section>
           </div>
-          <iframe class="app-demo" src="/trabajo/aldoc/registro-comida.html" title="Animación: registrar una comida con una foto en Aldoc"></iframe>
         </section>
 
-        <section class="case-ds">
-          <h2 class="h2 case-section-title">Design system</h2>
-          <p>La web pública usa Open Sans y una paleta de azules: #163F79, #3B6FB8, #79C3FF y #CFE9FF.</p>
+        <section class="case-inside">
+          <div class="case-title-row">
+            <h2 class="h2 case-section-title">Centros médicos</h2>
+            <p class="case-title-link">
+              <a class="text-link" href="https://www.aldoc.cl/centros-medicos" target="_blank" rel="noopener">Ver la web para centros médicos ↗</a>
+            </p>
+          </div>
+          <p class="case-intro">El equipo comparte la ficha de cada paciente y la dirección ve sus sucursales, profesionales e ingresos en un solo lugar.</p>
+          <div class="preview-frame landing-frame">
+            <iframe src="/trabajo/aldoc/centros-medicos/" title="Landing de Aldoc para centros médicos"></iframe>
+          </div>
+          <p class="landing-hint">Desplázate dentro del recuadro para recorrer la landing.</p>
+
+          <h3 class="case-subtitle">La plataforma para centros</h3>
+          <p class="case-intro">Parte de la interfaz, en recortes tomados de su web.</p>
+          <div class="product-grid product-grid-three">
+            <figure class="product-shot">
+              <img src="/images/aldoc/centro-profesionales.jpg" alt="Listado de profesionales del centro con buscador y filtro de sucursal; correos y RUT tapados" width="1436" height="1136" loading="lazy" />
+              <figcaption><h4 class="case-heading">Profesionales</h4><p>El equipo, con búsqueda por nombre, RUT o especialidad y filtro por sucursal.</p></figcaption>
+            </figure>
+            <figure class="product-shot">
+              <img src="/images/aldoc/centro-sucursales.jpg" alt="Menú de sucursales con Las Condes, Los Leones, Providencia y la opción Agregar centro" width="498" height="438" loading="lazy" />
+              <figcaption><h4 class="case-heading">Sucursales</h4><p>Se cambia de sede o se agrega un centro desde la barra superior.</p></figcaption>
+            </figure>
+            <figure class="product-shot">
+              <img src="/images/aldoc/centro-consultas-ingresos.jpg" alt="Gráfico de consultas contra ingresos con un botón para filtrar el período" width="748" height="656" loading="lazy" />
+              <figcaption><h4 class="case-heading">Consultas e ingresos</h4><p>Cómo se mueven los ingresos según las consultas, por período.</p></figcaption>
+            </figure>
+            <figure class="product-shot product-shot-wide">
+              <img src="/images/aldoc/centro-ingresos.jpg" alt="Tres cifras de muestra: ingresos proyectados, crecimiento esperado y promedio mensual" width="1496" height="254" loading="lazy" />
+              <figcaption><h4 class="case-heading">Proyección de ingresos</h4><p>Ingresos proyectados, crecimiento esperado y promedio mensual.</p></figcaption>
+            </figure>
+          </div>
         </section>
 
         <section>

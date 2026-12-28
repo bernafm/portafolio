@@ -10,8 +10,8 @@
       href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles.css?v=34" />
-    <link rel="stylesheet" href="/trabajo/acierta/dashboard.css?v=3" />
+    <link rel="stylesheet" href="/styles.css?v=49" />
+    <link rel="stylesheet" href="/trabajo/acierta/dashboard.css?v=4" />
   </head>
   <body>
     <div class="shell">
@@ -22,8 +22,7 @@
         </button>
         <ul class="nav-links" id="site-nav">
           <li><a href="/trabajo" aria-current="page">Trabajo</a></li>
-          <li><a href="/acerca/">Acerca</a></li>
-          <li><a href="/#contacto">Contacto</a></li>
+          <li><a href="/contacto/">Contacto</a></li>
         </ul>
       </header>
 
@@ -31,7 +30,7 @@
         <article class="case">
           <a class="text-link back" href="/trabajo">Volver a Trabajo</a>
           <div class="case-title-row">
-            <h1 class="h1">Acierta</h1>
+            <h1 class="h1"><img class="title-logo" src="/images/logos/acierta.svg" alt="Acierta" width="165" height="32" /></h1>
             <p class="case-title-link">
               <a class="text-link" href="https://app.acierta.ai/roles" target="_blank" rel="noopener">Ver Acierta ↗</a>
             </p>
@@ -68,17 +67,52 @@
                 </p>
               </div>
             </section>
+            <section class="case-row">
+              <h2 class="case-heading">Marca</h2>
+              <div class="case-row-body">
+                <div class="brand-logo">
+                  <img src="/images/acierta/logo.svg" alt="Logo de Acierta: la palabra en minúsculas junto a una diana" width="180" height="46" />
+                </div>
+                <ul class="brand-colors" aria-label="Colores base">
+                  <li>
+                    <span class="brand-swatch" style="background: #250FCF"></span>
+                    <span>Electric Ink</span>
+                    <span class="brand-hex">#250FCF</span>
+                  </li>
+                  <li>
+                    <span class="brand-swatch" style="background: #09090B"></span>
+                    <span>Tinta</span>
+                    <span class="brand-hex">#09090B</span>
+                  </li>
+                  <li>
+                    <span class="brand-swatch" style="background: #E9E6FB"></span>
+                    <span>Lavanda</span>
+                    <span class="brand-hex">#E9E6FB</span>
+                  </li>
+                  <li>
+                    <span class="brand-swatch" style="background: #FFFFFF"></span>
+                    <span>Blanco</span>
+                    <span class="brand-hex">#FFFFFF</span>
+                  </li>
+                </ul>
+                <div class="brand-type">
+                  <span class="brand-specimen" aria-hidden="true">Aa</span>
+                  <p><strong>Geist</strong> para toda la interfaz y <strong>Geist Mono</strong> para datos.</p>
+                </div>
+              </div>
+            </section>
           </div>
         </article>
 
         <section class="case-landing">
-          <h2 class="h2 case-section-title">La landing</h2>
+          <h2 class="h2 case-section-title">Landing</h2>
           <div class="preview-frame landing-frame">
             <iframe
-              src="http://localhost:5192/"
+              src="/trabajo/acierta/landing/"
               title="Landing de Acierta"
             ></iframe>
           </div>
+          <p class="landing-hint">Desplázate dentro del recuadro para recorrer la landing.</p>
         </section>
 
         <section class="case-inside">
@@ -90,16 +124,6 @@
                 El estado de las pruebas: cuántas se enviaron, cuántas se rindieron, cuánto tardan en
                 responder, cómo les fue y qué está pendiente.
               </p>
-            </section>
-            <section class="case-row">
-              <h3 class="case-heading">Decisiones</h3>
-              <div class="case-row-body">
-                <ul>
-                  <li>Lo pendiente primero: «Pruebas en curso» se ordena por candidatos pendientes y no cambia al filtrar por período.</li>
-                  <li>En el celular, las pruebas en curso van antes que los envíos por analista, que parten cerrados.</li>
-                  <li>La respuesta se mide en horas, para que quien responde el mismo día no aparezca como cero días.</li>
-                </ul>
-              </div>
             </section>
           </div>
           <figure class="case-figure">
@@ -171,6 +195,36 @@
               </div>
             </div>
           </figure>
+        </section>
+
+        <section class="case-inside">
+          <h2 class="h2 case-section-title">Decisiones de producto</h2>
+          <div class="case-rows">
+            <section class="case-row">
+              <h3 class="case-heading">Lo pendiente no depende del período</h3>
+              <div class="case-row-body">
+                <p><strong>Problema:</strong> El tablero se filtra por día o por mes, pero una prueba sin rendir sigue pendiente aunque se haya enviado antes.</p>
+                <p><strong>A cambio:</strong> El filtro no mueve todo el tablero. «Pruebas en curso» queda igual y se ordena por candidatos pendientes.</p>
+                <img class="case-crop case-crop-medium" src="/images/acierta/pendientes.jpg" alt="Lista de pruebas en curso, ordenada de cinco a dos candidatos pendientes" width="872" height="564" loading="lazy" />
+              </div>
+            </section>
+            <section class="case-row">
+              <h3 class="case-heading">Medir la respuesta en horas</h3>
+              <div class="case-row-body">
+                <p><strong>Problema:</strong> En días, quien respondía el mismo día en que recibía la prueba aparecía como cero.</p>
+                <p><strong>A cambio:</strong> Un número de horas cuesta más de dimensionar. En el producto va junto a su equivalencia en días.</p>
+                <img class="case-crop case-crop-small" src="/images/acierta/horas.jpg" alt="Indicador de horas de respuesta: promedio de 5,2 horas" width="428" height="296" loading="lazy" />
+              </div>
+            </section>
+            <section class="case-row">
+              <h3 class="case-heading">En el celular se consulta y se destraba</h3>
+              <div class="case-row-body">
+                <p><strong>Problema:</strong> En el teléfono se entra a ver cómo va todo y si hay algo trabado, no a crear pruebas ni a analizarlas a fondo.</p>
+                <p><strong>A cambio:</strong> Los cuatro indicadores van en dos columnas para caber en la primera vista, y los envíos por analista quedan cerrados, debajo de las pruebas en curso.</p>
+                <img class="case-crop case-crop-small" src="/images/acierta/movil.jpg" alt="Tablero en el celular: cuatro indicadores en dos columnas, pruebas en curso y envíos por analista cerrado" width="684" height="1474" loading="lazy" />
+              </div>
+            </section>
+          </div>
         </section>
 
         <section class="case-ds">

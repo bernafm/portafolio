@@ -7,10 +7,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&family=IBM+Plex+Mono:wght@600&family=Figtree:wght@500;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles.css?v=34" />
+    <link rel="stylesheet" href="/styles.css?v=49" />
   </head>
   <body>
     <div class="shell">
@@ -21,8 +21,7 @@
         </button>
         <ul class="nav-links" id="site-nav">
           <li><a href="/trabajo" aria-current="page">Trabajo</a></li>
-          <li><a href="/acerca/">Acerca</a></li>
-          <li><a href="/#contacto">Contacto</a></li>
+          <li><a href="/contacto/">Contacto</a></li>
         </ul>
       </header>
 
@@ -43,7 +42,7 @@
                 </span>
                 <span class="card-body">
                   <span class="card-index">01 / Evaluaciones</span>
-                  <span class="card-title">Acierta</span>
+                  <span class="card-title"><img class="title-logo" src="/images/logos/acierta.svg" alt="Acierta" width="165" height="32" /></span>
                   <span>Plataforma digital que ofrece la posibilidad de crear pruebas técnicas con seguimiento en vivo.</span>
                   <span class="chip">SaaS B2B</span>
                 </span>
@@ -56,7 +55,7 @@
                 </span>
                 <span class="card-body">
                   <span class="card-index">02 / Salud</span>
-                  <span class="card-title">Aldoc</span>
+                  <span class="card-title"><img class="title-logo" src="/images/aldoc/logo.svg" alt="Aldoc" width="362" height="100" /></span>
                   <span>Proyecto integral que une al paciente con los profesionales de la salud, entregando contexto del paciente y facilitando el trabajo de los profesionales.</span>
                   <span class="chip">Salud digital</span>
                 </span>
@@ -69,7 +68,7 @@
                 </span>
                 <span class="card-body">
                   <span class="card-index">03 / Minería y construcción</span>
-                  <span class="card-title">Logitrack</span>
+                  <span class="card-title"><span class="title-lockup title-lockup-logitrack"><img src="/images/logitrack/isotipo.svg" alt="" width="36" height="36" />Logitrack</span></span>
                   <span>Software de gestión que reúne RRHH, maquinaria e insumos de cada proyecto en un solo lugar.</span>
                   <span class="chip">Software B2B</span>
                 </span>
@@ -82,14 +81,14 @@
           <div class="section-head">
             <h2 id="funcionalidades" class="h2">Funcionalidades</h2>
           </div>
-          <ol class="cards">
+          <ol class="cards cards-compact">
             <li>
               <a class="card card-warm" href="/trabajo/git-commit-reviewer/">
                 <span class="card-media">
                   <img src="/images/gcr/portada.jpg" alt="" width="1024" height="640" />
                 </span>
                 <span class="card-body">
-                  <span class="card-index">01 / CodeGPT</span>
+                  <span class="card-index card-company">01 / <img class="company-logo company-logo-codegpt" src="/images/logos/codegpt.svg" alt="CodeGPT" width="164" height="20" /></span>
                   <span class="card-title">Git Commit Reviewer</span>
                   <span>Un agente de IA analiza los commits del equipo y entrega un reporte con cambios, posibles errores y recomendaciones.</span>
                   <span class="chip">UX/UI</span>
@@ -102,7 +101,7 @@
                   <img src="/images/property/portada.jpg" alt="" width="1024" height="640" />
                 </span>
                 <span class="card-body">
-                  <span class="card-index">02 / Opencasa</span>
+                  <span class="card-index card-company">02 / <img class="company-logo company-logo-opencasa" src="/images/logos/opencasa.png" alt="Opencasa" width="274" height="53" /></span>
                   <span class="card-title">Property Analyst</span>
                   <span>Detalle, tabla y dashboard para analizar propiedades y portafolios en menos tiempo.</span>
                   <span class="chip">UX/UI</span>
@@ -115,10 +114,31 @@
                   <img src="/images/nuevo-chat/portada.jpg" alt="" width="1024" height="640" />
                 </span>
                 <span class="card-body">
-                  <span class="card-index">03 / CodeGPT</span>
+                  <span class="card-index card-company">03 / <img class="company-logo company-logo-codegpt" src="/images/logos/codegpt.svg" alt="CodeGPT" width="164" height="20" /></span>
                   <span class="card-title">New Chat Experience</span>
                   <span>Rediseño del chat con agentes de IA para que personalizarlos requiera menos ayuda.</span>
                   <span class="chip">UX/UI</span>
+                </span>
+              </a>
+            </li>
+          </ol>
+        </section>
+
+        <section aria-labelledby="exploraciones">
+          <div class="section-head">
+            <h2 id="exploraciones" class="h2">Exploraciones de producto</h2>
+          </div>
+          <ol class="cards">
+            <li>
+              <a class="card card-cool" href="/trabajo/visai/">
+                <span class="card-media">
+                  <img src="/images/visai/portada.jpg" alt="" width="1600" height="1000" />
+                </span>
+                <span class="card-body">
+                  <span class="card-index">01 / Visas de estudio</span>
+                  <span class="card-title"><span class="title-lockup title-lockup-visai"><img src="/images/logos/visai.svg" alt="" width="22" height="26" /><span>Vis<span class="visai-ai">AI</span></span></span></span>
+                  <span>Una idea de plataforma para elegir una visa de estudios y ordenar sus requisitos.</span>
+                  <span class="chip">Prototipo</span>
                 </span>
               </a>
             </li>

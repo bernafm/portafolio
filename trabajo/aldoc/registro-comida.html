@@ -139,9 +139,9 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .cam .top{position:absolute;top:58px;left:0;right:0;display:flex;justify-content:space-between;padding:0 18px;color:#fff;font-size:13px;font-weight:600;align-items:center}
 .cam .top .x{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center}
 .view{position:absolute;top:104px;left:0;right:0;height:520px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#6B5A48 0%,#3A2F27 55%,#1E1915 100%)}
-.food{position:absolute;left:50%;top:50%;width:300px;height:300px;transform:translate(-50%,-50%) scale(1.06);transition:transform 1.2s ease}
-.cam.focus .food{transform:translate(-50%,-50%) scale(1)}
-.frame{position:absolute;left:50%;top:50%;width:280px;height:280px;transform:translate(-50%,-50%) scale(1.15);opacity:0;transition:all .5s}
+.food{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.2s ease}
+.cam.focus .food{transform:scale(1)}
+.frame{position:absolute;left:50%;top:50%;width:340px;height:350px;transform:translate(-50%,-50%) scale(1.15);opacity:0;transition:all .5s}
 .cam.focus .frame{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .frame i{position:absolute;width:34px;height:34px;border-color:#fff;border-style:solid;border-width:0}
 .frame i:nth-child(1){top:0;left:0;border-top-width:3px;border-left-width:3px;border-top-left-radius:14px}
@@ -174,7 +174,7 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .res{z-index:40;padding-bottom:36px}
 .res-head{display:flex;gap:12px;align-items:center;margin-bottom:14px}
 .thumb{width:58px;height:58px;border-radius:14px;overflow:hidden;background:#3A2F27;flex-shrink:0}
-.thumb svg{width:100%;height:100%}
+.thumb img{width:100%;height:100%;object-fit:cover}
 .res-head b{font-size:15px;color:var(--deep);display:block;line-height:1.3}
 .res-head small{font-size:11px;color:var(--text2)}
 .ai-chip{display:inline-flex;gap:4px;align-items:center;font-size:10px;font-weight:600;color:var(--primary);background:#EFF6FF;padding:2px 8px;border-radius:100px;margin-top:4px}
@@ -354,35 +354,14 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke
     <div class="cam" id="cam">
       <div class="top"><span class="x"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span>Almuerzo</span><span style="width:32px"></span></div>
       <div class="view">
-        <svg class="food" viewBox="0 0 300 300" id="foodSvg">
-          <defs>
-            <radialGradient id="pl" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".85" stop-color="#EEF1F4"/><stop offset="1" stop-color="#D5DBE2"/></radialGradient>
-          </defs>
-          <ellipse cx="150" cy="160" rx="140" ry="136" fill="rgba(0,0,0,.35)"/>
-          <circle cx="150" cy="150" r="138" fill="url(#pl)"/>
-          <circle cx="150" cy="150" r="104" fill="#F7F9FB" stroke="#E5E9EE" stroke-width="2"/>
-          <!-- quinoa -->
-          <g fill="#E9D7A8"><circle cx="105" cy="185" r="38"/><circle cx="130" cy="205" r="30"/></g>
-          <g fill="#D9C08A"><circle cx="95" cy="178" r="2.5"/><circle cx="110" cy="195" r="2.5"/><circle cx="122" cy="176" r="2.5"/><circle cx="135" cy="210" r="2.5"/><circle cx="100" cy="200" r="2.5"/><circle cx="118" cy="212" r="2.5"/><circle cx="88" cy="190" r="2.5"/></g>
-          <!-- hojas verdes -->
-          <g fill="#5FA83A"><ellipse cx="110" cy="110" rx="34" ry="20" transform="rotate(-30 110 110)"/><ellipse cx="140" cy="95" rx="30" ry="17" transform="rotate(15 140 95)"/></g>
-          <g fill="#7CC24E"><ellipse cx="95" cy="130" rx="26" ry="15" transform="rotate(20 95 130)"/><ellipse cx="128" cy="118" rx="22" ry="13" transform="rotate(-50 128 118)"/></g>
-          <!-- pollo -->
-          <g fill="#D8A15E" stroke="#B07A3A" stroke-width="2"><rect x="165" y="100" width="60" height="24" rx="10" transform="rotate(18 195 112)"/><rect x="160" y="132" width="62" height="24" rx="10" transform="rotate(10 191 144)"/><rect x="158" y="164" width="58" height="23" rx="10" transform="rotate(4 187 175)"/></g>
-          <g stroke="#9A6830" stroke-width="2" opacity=".6"><path d="M178 108l6 14M196 112l6 14M176 140l4 14M194 142l4 14M174 170l2 14M192 171l2 14"/></g>
-          <!-- tomates -->
-          <g fill="#E2453C"><circle cx="160" cy="215" r="14"/><circle cx="188" cy="208" r="12"/></g>
-          <g fill="#F7A29C"><circle cx="156" cy="211" r="4"/><circle cx="185" cy="204" r="3.5"/></g>
-          <!-- palta -->
-          <g><ellipse cx="210" cy="198" rx="20" ry="13" fill="#B6D46A" transform="rotate(-20 210 198)"/><ellipse cx="214" cy="196" rx="13" ry="8" fill="#DCEB9E" transform="rotate(-20 214 196)"/></g>
-        </svg>
+        <img class="food" src="/images/aldoc/comida.jpg" alt="Bowl con pollo grillado, quinoa, palta y espárragos">
         <div class="frame"><i></i><i></i><i></i><i></i></div>
         <div class="scan"></div>
         <div class="tags">
-          <div class="tag" id="t1" style="left:58px;top:150px">Lechuga</div>
-          <div class="tag" id="t2" style="left:236px;top:205px">Pollo grillado</div>
-          <div class="tag" id="t3" style="left:62px;top:330px">Quinoa</div>
-          <div class="tag" id="t4" style="left:232px;top:330px">Palta</div>
+          <div class="tag" id="t1" style="left:42px;top:250px">Espárragos</div>
+          <div class="tag" id="t2" style="left:118px;top:138px">Pollo grillado</div>
+          <div class="tag" id="t3" style="left:218px;top:352px">Quinoa</div>
+          <div class="tag" id="t4" style="left:310px;top:262px">Palta</div>
         </div>
         <div class="hint" id="hint">Centra tu plato en el recuadro</div>
       </div>
@@ -399,9 +378,9 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke
     <div class="sheet res" id="res">
       <div class="handle"></div>
       <div class="res-head">
-        <div class="thumb" id="thumb"></div>
+        <div class="thumb"><img src="/images/aldoc/comida.jpg" alt=""></div>
         <div>
-          <b>Ensalada de pollo con quinoa</b>
+          <b>Bowl de pollo con quinoa</b>
           <small>Almuerzo · 13:15</small><br>
           <span class="ai-chip"><svg class="i" viewBox="0 0 24 24"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/></svg>Detectado por IA</span>
         </div>
@@ -421,7 +400,7 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke
     <!-- Toast -->
     <div class="toast" id="toast">
       <span class="ok"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
-      <div><b>Almuerzo registrado</b><small>Ensalada de pollo con quinoa · 420 kcal</small></div>
+      <div><b>Almuerzo registrado</b><small>Bowl de pollo con quinoa · 420 kcal</small></div>
     </div>
 
     <div class="home-ind"></div>
@@ -556,7 +535,6 @@ async function play(){
   for (const t of ['t1','t2','t3','t4']) { await wait(380); $(t).classList.add('on'); }
   await wait(700);
   $('cam').classList.remove('scanning');
-  $('thumb').innerHTML = $('foodSvg').outerHTML.replace('id="foodSvg"','').replace(/class="food"/,'').replace(/id="pl"/,'id="pl2"').replace('url(#pl)','url(#pl2)');
   $('res').classList.add('on');
   await wait(400);
   count($('resKcal'), 0, 420, 1000); count($('mG'), 0, 14, 1000); count($('mC'), 0, 38, 1000); count($('mP'), 0, 32, 1000);

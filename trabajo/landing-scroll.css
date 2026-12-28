@@ -1,0 +1,26 @@
+/* Barra de desplazamiento siempre visible en las copias de las landing.
+   macOS la esconde por defecto; al definirla aquí se mantiene a la vista.
+   Colores de context/tokens.css: charcoal sobre blanco, borde sand. */
+::-webkit-scrollbar {
+  width: 14px;
+}
+
+::-webkit-scrollbar-track {
+  margin: 8px 0;
+  background: #ffffff;
+  border-left: 1px solid #cfc5b9;
+}
+
+::-webkit-scrollbar-thumb {
+  min-height: 64px;
+  border: 3px solid #ffffff;
+  border-radius: 999px;
+  background: #20232d;
+}
+
+/* Firefox no entiende las reglas anteriores. */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: #20232d #ffffff;
+  }
+}

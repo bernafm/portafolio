@@ -146,6 +146,15 @@
   box-shadow: var(--ad-shadow);
 }
 
+.ad-periods button,
+.ad-ghost,
+.ad-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
 .ad-ghost,
 .ad-primary {
   height: 32px;

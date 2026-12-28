@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 160">
+  <!-- Mismas figuras que retrato-fondo.svg, apoyadas sobre una base comun. -->
+  <path d="M0 160V80A80 80 0 0 1 80 160Z" fill="#EAD4CC" />
+  <path d="M96 160V64A60 60 0 0 1 216 64V160Z" fill="#DCE3F8" />
+  <circle cx="264" cy="128" r="32" fill="#F19A83" />
+  <path d="M264 18C267 34 274 41 290 44C274 47 267 54 264 70C261 54 254 47 238 44C254 41 261 34 264 18Z" fill="#20232D" />
+</svg>
