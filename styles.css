@@ -1412,7 +1412,7 @@ a {
 
 .study {
   display: grid;
-  grid-template-columns: 3.6rem minmax(0, 1fr);
+  grid-template-columns: 9.1rem minmax(0, 1fr);
   gap: var(--space-3);
   align-items: center;
   padding-block: var(--space-3);
@@ -1423,16 +1423,15 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 3.6rem;
-  height: 3.6rem;
+  width: 9.1rem;
+  height: 2.88rem;
 }
 
 .study-logo img {
   display: block;
-  max-width: 100%;
-  max-height: 100%;
   width: auto;
-  height: auto;
+  height: 2.88rem;
+  max-width: 9.1rem;
   object-fit: contain;
 }
 
@@ -1458,13 +1457,7 @@ a {
 
 @media (min-width: 720px) {
   .study {
-    grid-template-columns: 6rem minmax(0, 1fr);
     gap: var(--space-4);
-  }
-
-  .study-logo {
-    width: 6rem;
-    height: 3.6rem;
   }
 }
 
