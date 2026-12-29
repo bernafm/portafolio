@@ -1,0 +1,40 @@
+/* Copia estática de la Home. El original revela estas piezas con JavaScript.
+   Sin ese script, al recorrer el recuadro quedan secciones vacías. */
+.ld-proc-card,
+.ld-tf-panel .ld-tf-txt,
+.ld-tf-panel .ld-tf-foto,
+.ld-tf-panel .ld-tf-fondo,
+.ld-tf-dato,
+.ld-dia-msj,
+.ld-alerta,
+.ld-cc-pieza {
+  opacity: 1;
+  transform: none;
+}
+
+.ld-dia-ic {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.ld-proc-linea i {
+  transform: scaleX(1);
+}
+
+.ld-red-cara {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+.ld-red-linea {
+  stroke-dashoffset: 0;
+}
+
+.ld-red-punto {
+  opacity: 1 !important;
+}
+
+.ld-dia-avance {
+  stroke-dashoffset: 0 !important;
+}

@@ -3,24 +3,26 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Git Commit Reviewer — Bernardita Fuentes</title>
+    <title>Git Commit Reviewer — Bernardita Fuentes Maldonado</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles.css?v=49" />
+    <link rel="stylesheet" href="/styles.css?v=74" />
   </head>
   <body>
     <div class="shell">
       <header class="nav">
-        <a class="nav-name" href="/">Bernardita Fuentes</a>
+        <a class="nav-name" href="/">Bernardita Fuentes Maldonado</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
           Menú
         </button>
         <ul class="nav-links" id="site-nav">
+          <li><a href="/">Home</a></li>
           <li><a href="/trabajo" aria-current="page">Trabajo</a></li>
+          <li><a href="/estudios/">Formación</a></li>
           <li><a href="/contacto/">Contacto</a></li>
         </ul>
       </header>
@@ -77,6 +79,65 @@
             </section>
           </div>
         </article>
+
+        <section class="case-inside">
+          <h2 class="h2 case-section-title">Flujo de usuario</h2>
+          <div class="case-rows">
+            <section class="case-row">
+              <h3 class="case-heading">Qué recorre</h3>
+              <p>
+                Desde Projects Admin se llega a la tabla de datos o al alta de un proyecto.
+                La tabla abre el reporte. El alta conecta el repositorio y el canal de salida.
+              </p>
+            </section>
+          </div>
+          <figure class="case-figure case-diagram" tabindex="0" aria-label="Flujo de usuario de Git Commit Reviewer">
+            <img
+              src="/images/gcr/flujo.jpg"
+              alt="Flujo de usuario: Projects Admin se divide en Table Data y Table CTA. Table Data lleva a repositorio, fecha, canal y acciones, y abre el reporte con palabras clave, cambios, posibles errores, análisis y recomendaciones. Table CTA lleva a crear un proyecto o comprar más, conectar el repositorio y elegir Discord, Slack o correo."
+              width="1622"
+              height="944"
+              loading="lazy"
+            />
+          </figure>
+          <p class="case-diagram-hint">Desliza para leer el diagrama.</p>
+        </section>
+
+        <section class="case-inside">
+          <h2 class="h2 case-section-title">Mapas de navegación</h2>
+          <div class="case-rows">
+            <section class="case-row">
+              <h3 class="case-heading">Desde el menú lateral</h3>
+              <p>Sidebar, Git Commit Reviewer, probar un proyecto gratis y configurar la conexión.</p>
+            </section>
+          </div>
+          <figure class="case-figure case-diagram" tabindex="0" aria-label="Mapa de navegación desde el menú lateral">
+            <img
+              src="/images/gcr/mapa-lateral.jpg"
+              alt="Mapa de navegación: desde Sidebar se llega a Organization, Referrals y Git Commit Reviewer. Git Commit Reviewer continúa a Try 1 project for free y Set connection."
+              width="1328"
+              height="288"
+              loading="lazy"
+            />
+          </figure>
+          <p class="case-diagram-hint">Desliza para leer el mapa.</p>
+          <div class="case-rows">
+            <section class="case-row">
+              <h3 class="case-heading">Desde la suscripción</h3>
+              <p>Perfil, suscripción actual, Features for you, Git Commit Reviewer y Add feature.</p>
+            </section>
+          </div>
+          <figure class="case-figure case-diagram" tabindex="0" aria-label="Mapa de navegación desde la suscripción">
+            <img
+              src="/images/gcr/mapa-suscripcion.jpg"
+              alt="Mapa de navegación: desde Navbar se llega a Help Center, Notifications y Profile. Profile abre My Subscription, y desde Features for you se entra a Git Commit Reviewer para agregar la funcionalidad o cancelar."
+              width="1624"
+              height="396"
+              loading="lazy"
+            />
+          </figure>
+          <p class="case-diagram-hint">Desliza para leer el mapa.</p>
+        </section>
 
         <section class="case-inside">
           <h2 class="h2 case-section-title">Bienvenida</h2>
@@ -178,8 +239,11 @@
           </figure>
         </section>
 
-        <section>
-          <h2 class="label">Siguiente funcionalidad</h2>
+        <section class="case-next">
+          <div class="case-next-head">
+            <h2 class="case-next-title">Vamos a ver la próxima funcionalidad</h2>
+            <img class="case-next-shapes" src="/images/contacto-figuras.svg" alt="" width="296" height="160" />
+          </div>
           <ol class="projects">
             <li>
               <a class="project" href="/trabajo/property-analyst/">

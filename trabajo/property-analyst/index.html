@@ -3,24 +3,26 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Property Analyst — Bernardita Fuentes</title>
+    <title>Property Analyst — Bernardita Fuentes Maldonado</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles.css?v=49" />
+    <link rel="stylesheet" href="/styles.css?v=74" />
   </head>
   <body>
     <div class="shell">
       <header class="nav">
-        <a class="nav-name" href="/">Bernardita Fuentes</a>
+        <a class="nav-name" href="/">Bernardita Fuentes Maldonado</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
           Menú
         </button>
         <ul class="nav-links" id="site-nav">
+          <li><a href="/">Home</a></li>
           <li><a href="/trabajo" aria-current="page">Trabajo</a></li>
+          <li><a href="/estudios/">Formación</a></li>
           <li><a href="/contacto/">Contacto</a></li>
         </ul>
       </header>
@@ -60,6 +62,29 @@
         </article>
 
         <section class="case-inside">
+          <h2 class="h2 case-section-title">Arquitectura de información</h2>
+          <div class="case-rows">
+            <section class="case-row">
+              <h3 class="case-heading">Jerarquía</h3>
+              <p>
+                Property Detail agrupa dirección, mapa, puntaje de la zona, estado,
+                comentarios, etiquetas y la barra resumen.
+              </p>
+            </section>
+          </div>
+          <figure class="case-figure case-diagram" tabindex="0" aria-label="Arquitectura de información del detalle de propiedad">
+            <img
+              src="/images/property/arquitectura.jpg"
+              alt="Mapa de navegación de Property Detail: dirección, mapa de Google, puntaje, mapa de ubicación, estado, comentarios, etiquetas y barra resumen, cada uno con sus datos internos."
+              width="1564"
+              height="808"
+              loading="lazy"
+            />
+          </figure>
+          <p class="case-diagram-hint">Desliza para leer el mapa.</p>
+        </section>
+
+        <section class="case-inside">
           <h2 class="h2 case-section-title">Detalle de propiedad</h2>
           <div class="case-rows">
             <section class="case-row">
@@ -76,6 +101,29 @@
           <figure class="case-figure">
             <img src="/images/property/detalle.jpg" alt="Detalle de una propiedad con foto, mapa de precios cercanos y barra resumen" width="1501" height="800" loading="lazy" />
           </figure>
+        </section>
+
+        <section class="case-inside">
+          <h2 class="h2 case-section-title">Flujo de usuario</h2>
+          <div class="case-rows">
+            <section class="case-row">
+              <h3 class="case-heading">Dos tareas</h3>
+              <ul>
+                <li>Buscar una dirección con filtros: mercado, estado, pies cuadrados, arriendo y dormitorios.</li>
+                <li>Analizar propiedades desde la tabla: dirección, mercado, año, tipo, ranking, precio y arriendo.</li>
+              </ul>
+            </section>
+          </div>
+          <figure class="case-figure case-diagram" tabindex="0" aria-label="Flujo de usuario del análisis de propiedades">
+            <img
+              src="/images/property/flujo.jpg"
+              alt="Flujo de usuario con dos tareas. La primera va de Sidebar a SFR, SFR Portfolio y Set filters, y abre Market, Status, Sqft, UW Rent y Dorms / Baths. La segunda va de Sidebar a SFR, SFR Portfolio y Table data, y abre Address, Market, Beds / Bathrooms, Sqft, Year built, Type of property, Rank, Price, Rent y $ / Sqft."
+              width="1624"
+              height="1000"
+              loading="lazy"
+            />
+          </figure>
+          <p class="case-diagram-hint">Desliza para leer el diagrama.</p>
         </section>
 
         <section class="case-inside">
@@ -116,8 +164,11 @@
           </figure>
         </section>
 
-        <section>
-          <h2 class="label">Siguiente funcionalidad</h2>
+        <section class="case-next">
+          <div class="case-next-head">
+            <h2 class="case-next-title">Vamos a ver la próxima funcionalidad</h2>
+            <img class="case-next-shapes" src="/images/contacto-figuras.svg" alt="" width="296" height="160" />
+          </div>
           <ol class="projects">
             <li>
               <a class="project" href="/trabajo/nuevo-chat/">

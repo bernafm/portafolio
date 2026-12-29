@@ -3,25 +3,27 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Acierta — Bernardita Fuentes</title>
+    <title>Acierta — Bernardita Fuentes Maldonado</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles.css?v=49" />
+    <link rel="stylesheet" href="/styles.css?v=74" />
     <link rel="stylesheet" href="/trabajo/acierta/dashboard.css?v=4" />
   </head>
   <body>
     <div class="shell">
       <header class="nav">
-        <a class="nav-name" href="/">Bernardita Fuentes</a>
+        <a class="nav-name" href="/">Bernardita Fuentes Maldonado</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
           Menú
         </button>
         <ul class="nav-links" id="site-nav">
+          <li><a href="/">Home</a></li>
           <li><a href="/trabajo" aria-current="page">Trabajo</a></li>
+          <li><a href="/estudios/">Formación</a></li>
           <li><a href="/contacto/">Contacto</a></li>
         </ul>
       </header>
@@ -42,67 +44,39 @@
             </section>
             <section class="case-row">
               <h2 class="case-heading">Alcance</h2>
-              <p>Landing pública, del brief a una versión lista para publicar</p>
+              <ul>
+                <li>Software funcional con usuarios reales</li>
+                <li>Integración con API</li>
+                <li>Landing</li>
+                <li>Creación de marca</li>
+              </ul>
             </section>
             <section class="case-row">
               <h2 class="case-heading">Stack</h2>
               <p>React, Vite, Tailwind, con el design system del producto</p>
             </section>
             <section class="case-row">
-              <h2 class="case-heading">El encargo</h2>
+              <h2 class="case-heading">Contexto</h2>
               <div class="case-row-body">
-                <p>
-                  Acierta es un SaaS B2B para que las empresas creen pruebas técnicas, las envíen a
-                  sus candidatos y analicen los resultados con IA. El producto ya existía, pero no
-                  tenía una puerta de entrada comercial. El encargo era diseñar una landing que
-                  cumpliera dos funciones a la vez:
-                </p>
                 <ul>
-                  <li>Generar oportunidades de venta con quienes deciden la compra (gerentes y jefes de selección).</li>
-                  <li>Llevar a la prueba gratis de 14 días a quienes prefieren probar por su cuenta.</li>
+                  <li>Diseñar una plataforma para crear pruebas técnicas para selección de personal, que permita editar y personalizar la visualización de las pruebas y revisar en tiempo real los resultados, estados de respuesta, ranking de candidatos, entre otros.</li>
+                  <li>Conectar a través de API la plataforma de RRHH ya existente, con el fin de tomar de la base de datos original de candidatos e integrarla en Acierta</li>
+                  <li>Desarrollar design system, marca, landing y software generando archivos de contexto (rules, specs, design system, tokens.css, descripción), con el objetivo de crear una marca con identidad apoyados en la inteligencia artificial y así, acelerar los procesos de construcción del proyecto</li>
                 </ul>
-                <p>
-                  En la práctica, un mismo sitio tenía que servir a dos tipos de compra: la que pasa
-                  por conversar con ventas y la que no.
-                </p>
-              </div>
-            </section>
-            <section class="case-row">
-              <h2 class="case-heading">Marca</h2>
-              <div class="case-row-body">
-                <div class="brand-logo">
-                  <img src="/images/acierta/logo.svg" alt="Logo de Acierta: la palabra en minúsculas junto a una diana" width="180" height="46" />
-                </div>
-                <ul class="brand-colors" aria-label="Colores base">
-                  <li>
-                    <span class="brand-swatch" style="background: #250FCF"></span>
-                    <span>Electric Ink</span>
-                    <span class="brand-hex">#250FCF</span>
-                  </li>
-                  <li>
-                    <span class="brand-swatch" style="background: #09090B"></span>
-                    <span>Tinta</span>
-                    <span class="brand-hex">#09090B</span>
-                  </li>
-                  <li>
-                    <span class="brand-swatch" style="background: #E9E6FB"></span>
-                    <span>Lavanda</span>
-                    <span class="brand-hex">#E9E6FB</span>
-                  </li>
-                  <li>
-                    <span class="brand-swatch" style="background: #FFFFFF"></span>
-                    <span>Blanco</span>
-                    <span class="brand-hex">#FFFFFF</span>
-                  </li>
-                </ul>
-                <div class="brand-type">
-                  <span class="brand-specimen" aria-hidden="true">Aa</span>
-                  <p><strong>Geist</strong> para toda la interfaz y <strong>Geist Mono</strong> para datos.</p>
-                </div>
               </div>
             </section>
           </div>
         </article>
+
+        <section class="case-landing">
+          <h2 class="h2 case-section-title">Diseño de marca</h2>
+          <div class="preview-frame landing-frame">
+            <iframe
+              src="/trabajo/acierta/manual-marca/"
+              title="Manual de marca de Acierta"
+            ></iframe>
+          </div>
+        </section>
 
         <section class="case-landing">
           <h2 class="h2 case-section-title">Landing</h2>
@@ -116,14 +90,16 @@
         </section>
 
         <section class="case-inside">
-          <h2 class="h2 case-section-title">El tablero</h2>
+          <h2 class="h2 case-section-title">Tablero</h2>
           <div class="case-rows">
             <section class="case-row">
               <h3 class="case-heading">Qué muestra</h3>
-              <p>
-                El estado de las pruebas: cuántas se enviaron, cuántas se rindieron, cuánto tardan en
-                responder, cómo les fue y qué está pendiente.
-              </p>
+              <ul>
+                <li>La idea principal del dashboard es que responda dos preguntas al usuario: cómo va la evaluación de candidatos y qué está pendiente ahora</li>
+                <li>Métricas principales: cantidad de evaluaciones enviadas con filtro personalizable, tasa de finalización, horas de respuesta, calificación promedio.</li>
+                <li>Se solicita también tener conocimiento de quién envía las pruebas (datos que hasta antes de Acierta les era difícil encontrar), de manera de hacer seguimiento a todo el proceso, desde quién envió y quién recibe.</li>
+                <li>Pruebas en curso, permite saber qué pruebas están vigentes con sus propias métricas de aprobación</li>
+              </ul>
             </section>
           </div>
           <figure class="case-figure">
@@ -201,27 +177,30 @@
           <h2 class="h2 case-section-title">Decisiones de producto</h2>
           <div class="case-rows">
             <section class="case-row">
-              <h3 class="case-heading">Lo pendiente no depende del período</h3>
+              <h3 class="case-heading">Configuración de entregables</h3>
               <div class="case-row-body">
-                <p><strong>Problema:</strong> El tablero se filtra por día o por mes, pero una prueba sin rendir sigue pendiente aunque se haya enviado antes.</p>
-                <p><strong>A cambio:</strong> El filtro no mueve todo el tablero. «Pruebas en curso» queda igual y se ordena por candidatos pendientes.</p>
-                <img class="case-crop case-crop-medium" src="/images/acierta/pendientes.jpg" alt="Lista de pruebas en curso, ordenada de cinco a dos candidatos pendientes" width="872" height="564" loading="lazy" />
+                <p>Nuestro principal cliente es una minera y, según la prueba que envíe, se necesita un certificado de aprobación, solo la prueba respondida, o ambos.</p>
+                <p><strong>La solución:</strong> permitir la creación de certificados que luego, al momento de crear una prueba, se puedan seleccionar y asociar a dicha prueba. Además, durante la configuración de la prueba se selecciona qué entregables se necesitan, y se añade una vista previa y un selector del tipo de certificado.</p>
+                <img class="case-crop" src="/images/acierta/entregables.jpg" alt="Paso Entregables: certificado y prueba respondida seleccionados, con el formato de certificado y su vista previa" width="1024" height="723" loading="lazy" />
               </div>
             </section>
             <section class="case-row">
-              <h3 class="case-heading">Medir la respuesta en horas</h3>
+              <h3 class="case-heading">Personalización</h3>
               <div class="case-row-body">
-                <p><strong>Problema:</strong> En días, quien respondía el mismo día en que recibía la prueba aparecía como cero.</p>
-                <p><strong>A cambio:</strong> Un número de horas cuesta más de dimensionar. En el producto va junto a su equivalencia en días.</p>
-                <img class="case-crop case-crop-small" src="/images/acierta/horas.jpg" alt="Indicador de horas de respuesta: promedio de 5,2 horas" width="428" height="296" loading="lazy" />
+                <p>Identificamos que para los clientes es muy importante la personalización en la configuración de las pruebas, tanto para el usuario que interactúa con la plataforma como para el candidato que la recibe. Lo principal es que se haga de manera sencilla y fluida.</p>
+                <p><strong>La solución:</strong> se añade un campo de configuración de marca, donde se adjunta el logo y el sistema lee la información principal: los colores de la marca. Así se automatiza el proceso para que esos colores se vean reflejados en las portadas de las pruebas sin tener que configurar manualmente, ahorrando tiempo de decisión.</p>
+              </div>
+              <div class="case-crops">
+                <img src="/images/acierta/marca.jpg" alt="Configuración de marca: logo de la empresa y colores principal, secundario y de fondo leídos del logo" width="1024" height="322" loading="lazy" />
+                <img src="/images/acierta/portadas.jpg" alt="Vista previa de la portada en escritorio y en celular, con el logo y los colores de la marca" width="1024" height="691" loading="lazy" />
               </div>
             </section>
             <section class="case-row">
-              <h3 class="case-heading">En el celular se consulta y se destraba</h3>
+              <h3 class="case-heading">Pruebas hechas fuera de Acierta</h3>
               <div class="case-row-body">
-                <p><strong>Problema:</strong> En el teléfono se entra a ver cómo va todo y si hay algo trabado, no a crear pruebas ni a analizarlas a fondo.</p>
-                <p><strong>A cambio:</strong> Los cuatro indicadores van en dos columnas para caber en la primera vista, y los envíos por analista quedan cerrados, debajo de las pruebas en curso.</p>
-                <img class="case-crop case-crop-small" src="/images/acierta/movil.jpg" alt="Tablero en el celular: cuatro indicadores en dos columnas, pruebas en curso y envíos por analista cerrado" width="684" height="1474" loading="lazy" />
+                <p>Existe un caso de uso del cual nos dimos cuenta mientras estábamos en período de creación del producto: existían formatos de prueba prehechos, es decir, las preguntas y respuestas ya estaban diseñadas por parte de los clientes.</p>
+                <p><strong>La solución:</strong> automatizar la creación de pruebas al subir un archivo tipo con las preguntas y respuestas ya existentes. El sistema las lee y arma la prueba sola, sin tener que hacerla manualmente una vez más en Acierta.</p>
+                <img class="case-crop" src="/images/acierta/preguntas-csv.jpg" alt="Paso Agregar preguntas, con los botones Plantilla y Subir CSV para armar la prueba desde un archivo" width="1024" height="699" loading="lazy" />
               </div>
             </section>
           </div>
@@ -236,17 +215,18 @@
           </div>
           <div class="preview-frame ds-preview">
             <iframe
-              src="/trabajo/acierta/design-system.html"
+              src="/trabajo/acierta/design-system.html?v=2"
               title="Vista previa del design system de Acierta"
-              tabindex="-1"
-              aria-hidden="true"
               loading="lazy"
             ></iframe>
           </div>
         </section>
 
-        <section>
-          <h2 class="label">Índice</h2>
+        <section class="case-next">
+          <div class="case-next-head">
+            <h2 class="case-next-title">Vamos a ver el próximo proyecto</h2>
+            <img class="case-next-shapes" src="/images/contacto-figuras.svg" alt="" width="296" height="160" />
+          </div>
           <ol class="projects">
             <li>
               <a class="project" href="/trabajo/aldoc/">

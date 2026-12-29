@@ -484,7 +484,7 @@ a {
   border-radius: var(--radius-card);
 }
 
-#proceso-productivo {
+#proceso-creativo {
   scroll-margin-top: var(--space-9);
 }
 
@@ -499,6 +499,10 @@ a {
 
 .about-text p {
   margin: var(--space-4) 0 0;
+}
+
+.about-text strong {
+  font-weight: var(--weight-semibold);
 }
 
 .panel-process .process {
@@ -613,47 +617,13 @@ a {
   }
 }
 
-/* Animación de la app: el teléfono va directo sobre el fondo de la página. */
-.app-demo {
-  display: block;
-  width: min(100%, 280px);
-  height: 652px;
-  margin: var(--space-5) auto 0;
-  border: 0;
-  background: transparent;
-}
-
-/* Desde 720px el teléfono va a la izquierda y la descripción a su derecha. */
-@media (min-width: 720px) {
-  .app-split {
-    display: grid;
-    grid-template-columns: 280px minmax(0, 1fr);
-    align-items: center;
-    gap: var(--space-7);
-  }
-
-  .app-split .app-demo {
-    grid-area: 1 / 1;
-    margin: 0;
-  }
-
-  .app-split .case-rows {
-    grid-area: 1 / 2;
-    margin-top: 0;
-  }
-
-  .app-split .case-row {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .app-split .case-row > * {
-    grid-column: 1;
-  }
-}
-
 /* Animación «Cómo funciona», a todo el ancho de su sección. */
 .how-section {
   container-type: inline-size;
+}
+
+.how-section .case-rows {
+  margin-top: 0;
 }
 
 .how-demo {
@@ -664,13 +634,6 @@ a {
   border: 0;
 }
 
-/* En angosto la animación muestra solo el teléfono. */
-@container (max-width: 599px) {
-  .how-demo {
-    aspect-ratio: auto;
-    height: 648px;
-  }
-}
 
 /* Contacto */
 
@@ -683,12 +646,10 @@ a {
   margin-top: 0;
 }
 
-/* Las figuras se apoyan en la regla que abre los enlaces. */
 .contact-head {
   display: grid;
   gap: var(--space-6);
   align-items: end;
-  border-bottom: 1px solid var(--color-border-subtle);
 }
 
 .contact-title {
@@ -708,7 +669,7 @@ a {
   flex-direction: column;
   gap: var(--space-4);
   margin: 0;
-  padding: var(--space-5) 0 0;
+  padding: var(--space-7) 0 0;
   font-weight: var(--weight-semibold);
   list-style: none;
 }
@@ -732,6 +693,15 @@ a {
 .case-rows {
   margin-top: var(--space-7);
   border-bottom: 1px solid var(--color-border-subtle);
+}
+
+/* El bloque de descripción del caso no lleva regla arriba de la primera fila ni abajo de la última. */
+.case > .case-rows {
+  border-bottom: 0;
+}
+
+.case > .case-rows > .case-row:first-child {
+  border-top: 0;
 }
 
 .case-row {
@@ -772,12 +742,64 @@ a {
   border-radius: var(--radius-card);
 }
 
-.case-row .case-row-body > .case-crop-medium {
-  max-width: 28rem;
+.metric-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-4);
+  align-items: flex-start;
+  margin-top: var(--space-5);
 }
 
-.case-row .case-row-body > .case-crop-small {
-  max-width: 18rem;
+.metric-row img {
+  display: block;
+  width: min(15rem, calc((100% - 2 * var(--space-4)) / 3));
+  height: auto;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-card);
+}
+
+@media (max-width: 719px) {
+  .metric-row {
+    overflow-x: auto;
+  }
+
+  .metric-row img {
+    flex: 0 0 12rem;
+    width: 12rem;
+  }
+}
+
+.case-crops {
+  display: grid;
+  gap: var(--layout-grid-gap);
+  margin-top: var(--space-5);
+}
+
+.case-crops img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-card);
+}
+
+.case-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: var(--space-5);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.case-row > .pro-demo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1000 / 613;
+  margin-top: var(--space-5);
+  border: 0;
+  background: transparent;
 }
 
 /* Muestra de la marca de un producto. Los colores son los del producto, no los del portafolio. */
@@ -893,6 +915,17 @@ a {
   margin: 0 0 0 auto;
 }
 
+@media (max-width: 719px) {
+  .case-title-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .case-title-link {
+    margin: 0;
+  }
+}
+
 .case-inside,
 .case-ds,
 .case-landing,
@@ -900,8 +933,20 @@ a {
   margin: 0;
 }
 
+.centros-section {
+  padding-top: var(--space-7);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
 .case-ds .preview-frame {
   margin-top: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-surface);
+}
+
+.ds-preview iframe {
+  border-radius: var(--radius-card);
 }
 
 .case-figure a {
@@ -916,10 +961,52 @@ a {
   border-radius: var(--radius-frame);
 }
 
+.case-diagram {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.case-diagram img {
+  width: max(100%, 52rem);
+  max-width: none;
+}
+
+.case-diagram:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.case-diagram-hint {
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+}
+
+.case-figure + .case-rows,
+.case-diagram-hint + .case-rows {
+  margin-top: var(--space-6);
+}
+
+@media (min-width: 720px) {
+  .case-diagram {
+    overflow: visible;
+  }
+
+  .case-diagram img {
+    width: 100%;
+  }
+
+  .case-diagram-hint {
+    display: none;
+  }
+}
+
 .case-rows + .preview-frame,
 .case-rows + .case-figure,
-.case-title-row + .case-figure {
-  margin-top: var(--space-6);
+.case-title-row + .case-figure,
+.case-landing .case-title-row + .preview-frame {
+  margin-top: var(--space-4);
 }
 
 .preview-frame {
@@ -937,11 +1024,6 @@ a {
   border: 0;
 }
 
-.ds-preview iframe {
-  height: 72rem;
-  pointer-events: none;
-}
-
 .preview-frame::after {
   content: "";
   position: absolute;
@@ -951,6 +1033,10 @@ a {
   height: var(--space-10);
   background: linear-gradient(to bottom, transparent, var(--color-background));
   pointer-events: none;
+}
+
+.preview-frame.ds-preview::after {
+  content: none;
 }
 
 /* Índice en filas */
@@ -989,6 +1075,33 @@ a {
   font-weight: var(--weight-bold);
 }
 
+/* Cierre del caso: la invitación al siguiente trabajo, con las figuras del contacto en pequeño. */
+.case-next-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.case-next-title {
+  margin: 0;
+  max-width: 22rem;
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-h3);
+  letter-spacing: var(--tracking-h3);
+  color: var(--color-text-primary);
+}
+
+.case-next-shapes {
+  display: block;
+  flex: none;
+  width: 4.5rem;
+  height: auto;
+}
+
 /* Movimiento: aparición al cargar */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1019,6 +1132,21 @@ a {
 
   .case-row {
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+
+  .case-row > .case-crops,
+  .case-row > .pro-demo,
+  .case-row > .case-video {
+    grid-column: 1 / -1;
+  }
+
+  .case-row > .metric-row {
+    grid-column: 2;
+  }
+
+  .case-crops {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
   }
 
   .hero {
@@ -1111,6 +1239,10 @@ a {
   max-width: var(--layout-measure);
 }
 
+.case-section-title + .case-subtitle {
+  margin-top: var(--space-5);
+}
+
 .case-subtitle {
   margin: var(--space-8) 0 var(--space-3);
   font-family: var(--font-display);
@@ -1141,6 +1273,18 @@ a {
   border-radius: var(--radius-card);
 }
 
+/* Recortes de centros: mismo ancho y alto para que títulos y textos queden alineados. */
+.product-grid-equal .product-shot img {
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  object-position: top center;
+  background: var(--color-surface);
+}
+
+.product-grid-compact {
+  margin-top: var(--space-5);
+}
+
 .product-shot figcaption {
   margin-top: var(--space-3);
 }
@@ -1156,6 +1300,10 @@ a {
 @media (min-width: 720px) {
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-grid-compact {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .product-shot-wide {
@@ -1198,6 +1346,125 @@ a {
 @media (min-width: 1024px) {
   .product-grid-three {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Logitrack: las cuatro pantallas de módulo comparten marco para alinear títulos. */
+.product-grid-logitrack .product-shot:not(.product-shot-wide) img {
+  aspect-ratio: 1094 / 799;
+  object-fit: contain;
+  object-position: top center;
+  background: var(--color-surface);
+}
+
+/* Logitrack AI: la animación queda sobre el fondo de la página, con el texto a la derecha. */
+.case-ai .case-section-title {
+  max-width: none;
+}
+
+.ai-split {
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.ai-demo {
+  display: block;
+  width: 100%;
+  height: 28rem;
+  border: 0;
+  background: transparent;
+}
+
+.ai-copy p {
+  margin: 0;
+  max-width: var(--layout-measure);
+}
+
+.ai-copy ul {
+  margin: var(--space-4) 0 0;
+  padding-left: 1.15rem;
+  max-width: var(--layout-measure);
+}
+
+.ai-copy li + li {
+  margin-top: var(--space-2);
+}
+
+@media (min-width: 720px) {
+  .ai-split {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: var(--space-7);
+  }
+
+  .ai-demo {
+    height: 32rem;
+  }
+}
+
+/* Estudios: logo, institución, programa y fechas. */
+.study-list {
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.study {
+  display: grid;
+  grid-template-columns: 3.6rem minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: center;
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.study-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.6rem;
+  height: 3.6rem;
+}
+
+.study-logo img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.study-school {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-h3);
+  letter-spacing: var(--tracking-h3);
+}
+
+.study-program {
+  margin: var(--space-1) 0 0;
+}
+
+.study-dates {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+}
+
+@media (min-width: 720px) {
+  .study {
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .study-logo {
+    width: 6rem;
+    height: 3.6rem;
   }
 }
 

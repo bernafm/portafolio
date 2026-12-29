@@ -41,9 +41,6 @@ body{background:transparent;font-family:"Open Sans",system-ui,sans-serif;color:v
 .dots{display:flex;gap:6px}
 .dots span{width:8px;height:8px;border-radius:50%;background:var(--page-muted);opacity:.35;transition:all .3s}
 .dots span.on{opacity:1;background:var(--primary);width:22px;border-radius:6px}
-.btn-replay{border:1px solid var(--page-muted);background:transparent;color:var(--page-text);font:600 13px "Open Sans";
-  border-radius:100px;padding:6px 14px;cursor:pointer;margin-left:10px}
-.btn-replay:hover{border-color:var(--primary);color:var(--primary)}
 
 /* ---------- App ---------- */
 svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
@@ -415,7 +412,6 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke
 </div>
 <div class="controls">
   <div class="dots" id="dots"><span></span><span></span><span></span><span></span></div>
-  <button class="btn-replay" id="replay">↻ Reiniciar</button>
 </div>
 
 <script>
@@ -424,7 +420,7 @@ const stage = $('stage'), screen = $('screen'), finger = $('finger');
 
 /* ---- Escalar el teléfono para que quepa en pantalla ---- */
 function fit(){
-  const availH = window.innerHeight - 130, availW = window.innerWidth - 32;
+  const availH = window.innerHeight - 110, availW = window.innerWidth - 32;
   const s = Math.min(1, availH / 898, availW / 426);
   stage.style.transform = `scale(${s})`;
   stage.style.margin = `${(874*(s-1))/2}px ${(402*(s-1))/2}px`;
@@ -571,15 +567,22 @@ async function play(){
   $('fadeAll').classList.remove('on');
 }
 
+function showFinal(){
+  reset();
+  $('calBar').style.width = '73%'; setArc('C', .73);
+  $('calNum').textContent = '1820';
+  $('calPct').textContent = '73% completado';
+  caption(4, 'Las calorías se suman al instante en tu Home');
+}
+
 async function loop(){
   const id = ++runId;
   while (id === runId) { try { await play(); } catch (e) { return; } }
 }
-$('replay').addEventListener('click', loop);
-// Empieza cuando el teléfono está a la vista. Con movimiento reducido, solo al presionar Reiniciar.
+// Empieza cuando el teléfono está a la vista y vuelve a empezar al terminar.
 document.fonts.ready.then(() => {
   reset();
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { showFinal(); return; }
   new IntersectionObserver(([entry], observer) => {
     if (entry.isIntersecting) { observer.disconnect(); loop(); }
   }, { threshold: .3 }).observe(stage);

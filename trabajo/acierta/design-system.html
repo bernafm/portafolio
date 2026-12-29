@@ -159,6 +159,12 @@ document.addEventListener('DOMContentLoaded', async function() {
     if (window.Babel && typeof window.Babel.transformScriptTags === 'function') {
       window.Babel.transformScriptTags();
     }
+    const scrollStyle = document.createElement('link');
+    scrollStyle.rel = 'stylesheet';
+    scrollStyle.href = '/trabajo/landing-scroll.css';
+    document.head.appendChild(scrollStyle);
+    document.documentElement.style.overflow = 'auto';
+    document.body.style.overflow = 'auto';
   } catch (err) {
     setStatus('Error unpacking: ' + err.message);
     console.error('Bundle unpack error:', err);

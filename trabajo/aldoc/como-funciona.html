@@ -385,11 +385,10 @@ body { min-height: 100vh; display: flex; align-items: center; justify-content: c
 .ha .mobj .hbar i {background: #3b6fb8; transition: width .4s ease; }
 
 
-/* Ajustes para el portafolio: sin fondo propio y, en angosto, solo el teléfono. */
+/* Ajustes para el portafolio: sin fondo propio. La web queda detrás de la app. */
 html, body { background: transparent; }
 body { min-height: 0; padding: 0; display: block; }
 #raiz { max-width: 1184px; margin: 0 auto; }
-.ha-app .ha-escala, .ha-app .stage { width: 272px; }
 /* Sombras más cortas para que no se corten en el borde del recuadro. */
 #raiz .web, #raiz .phone { box-shadow: 0 8px 20px rgba(15, 42, 90, .12), inset 0 0 0 3px #f1f5f9; }
 </style>
@@ -898,22 +897,25 @@ function iniciarAnimacion(raiz, { soloApp = false, accion = 'comida' } = {}) {
 }
 
 (function () {
-  var soloApp = window.innerWidth < 600;
-  var ANCHO = soloApp ? 300 : 1184, ALTO = soloApp ? 620 : 660, MARGEN_SUP = 28;
+  var ANCHO = 1184, ALTO = 660, MARGEN_SUP = 28;
   var raiz = document.getElementById('raiz'), esc = raiz.firstElementChild;
-  if (soloApp) raiz.classList.add('ha-app');
   function medir() {
-    var s = Math.min(1, raiz.clientWidth / ANCHO);
+    var ancho = raiz.clientWidth || document.documentElement.clientWidth;
+    if (!ancho) return;
+    var s = Math.min(1, ancho / ANCHO);
     raiz.style.height = ((ALTO + MARGEN_SUP) * s) + 'px';
     esc.style.top = (MARGEN_SUP * s) + 'px';
     esc.style.transform = 'translateX(-50%) scale(' + s + ')';
   }
-  medir(); new ResizeObserver(medir).observe(raiz);
-  // Empieza cuando está a la vista.
+  medir();
+  new ResizeObserver(medir).observe(raiz);
+  window.addEventListener('load', medir);
+  // Empieza cuando está a la vista. Siempre muestra la web y la app.
   new IntersectionObserver(function (entradas, observador) {
     if (!entradas[0].isIntersecting) return;
     observador.disconnect();
-    iniciarAnimacion(raiz, { soloApp: soloApp });
+    medir();
+    iniciarAnimacion(raiz, { soloApp: false });
   }, { threshold: .3 }).observe(raiz);
 })();
 </script>
